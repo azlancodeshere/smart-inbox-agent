@@ -13,8 +13,12 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Auth Starter",
-  description: "Sign up and sign in with Google, GitHub, or email & password.",
+  title: {
+    default: "EmailBot · AI-powered email automation",
+    template: "%s · EmailBot",
+  },
+  description:
+    "EmailBot is an AI-powered email assistant that classifies incoming emails, detects priority, generates smart replies, and automates your workflow.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

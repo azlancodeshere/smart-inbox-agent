@@ -17,3 +17,117 @@ body {
   color: var(--foreground);
   font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
 }
+
+/* ------------------------------------------------------------------ */
+/* Landing page helpers                                               */
+/* ------------------------------------------------------------------ */
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+}
+
+::selection {
+  background-color: rgb(59 130 246 / 0.35);
+  color: #fff;
+}
+
+/* Faint engineering grid used behind hero / CTA sections */
+.eb-grid {
+  background-image: linear-gradient(
+      to right,
+      rgb(255 255 255 / 0.045) 1px,
+      transparent 1px
+    ),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.045) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(
+    ellipse 75% 65% at 50% 25%,
+    #000 35%,
+    transparent 78%
+  );
+  -webkit-mask-image: radial-gradient(
+    ellipse 75% 65% at 50% 25%,
+    #000 35%,
+    transparent 78%
+  );
+}
+
+/* Hairline divider used inside dark panels */
+.eb-hairline {
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgb(255 255 255 / 0.1),
+    transparent
+  );
+}
+
+@keyframes eb-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes eb-ping {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  75%,
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+@keyframes eb-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.eb-float {
+  animation: eb-float 7s ease-in-out infinite;
+}
+
+.eb-float-slow {
+  animation: eb-float 10s ease-in-out infinite;
+}
+
+.eb-ping {
+  animation: eb-ping 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+/* Dark scrollbar for dark surfaces */
+.eb-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.eb-scroll::-webkit-scrollbar-thumb {
+  background: rgb(255 255 255 / 0.12);
+  border-radius: 9999px;
+}
+.eb-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
