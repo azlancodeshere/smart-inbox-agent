@@ -18,7 +18,7 @@ app.get("/api/health", (_req, res) => {
   res.json({ ok: true, service: "assign-backend" });
 });
 
-app.use("/api", authRouter);
+app.use("/api/user", authRouter);
 app.use("/api", profileRouter);
 
 app.use((_req, res) => {
