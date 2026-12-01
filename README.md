@@ -196,10 +196,11 @@ create OAuth apps and put the credentials in `frontend/.env`.
    `Account` row through the Prisma adapter).
 4. Auth.js issues an **encrypted session token** (JWE) in the
    `authjs.session-token` cookie. Sessions use the `jwt` strategy.
-5. **Calling the API** — the dashboard fetches `GET /api/session/token` to read
-   the raw token, then calls the Express API with
-   `Authorization: Bearer <token>`. API clients can also send the
-   `accessToken` cookie or `Authorization: Bearer <accessToken>` directly.
+5. **Calling the API** — API clients can call `GET /api/session/token` to read
+   the raw token, then call the Express API with
+   `Authorization: Bearer <token>`. They can also send the `accessToken`
+   cookie or `Authorization: Bearer <accessToken>` directly. The dashboard UI
+   uses local demo email data until email endpoints exist.
 6. **Express verifies it** — `requireAuth` in
    `backend/src/middleware/auth.ts` first tries our own access token
    (`verifyAccessToken`, `ACCESS_TOKEN_SECRET`), then falls back to Auth.js's
@@ -229,8 +230,8 @@ GET /api/me            cookie: accessToken  or  Authorization: Bearer <accessTok
   → 401 when the token is missing, invalid, or points to a deleted user
 ```
 
-The dashboard calls it on mount to know *who* is signed in; the row is re-read
-from PostgreSQL, so renames and avatar updates show up immediately.
+A client holding the token can call it to re-read the user from PostgreSQL, so
+renames and avatar updates show up immediately.
 
 ### Route protection
 
@@ -288,8 +289,11 @@ from PostgreSQL, so renames and avatar updates show up immediately.
         │       ├── auth/[...nextauth]/   Auth.js handler
         │       └── session/token/        returns the raw session JWT
         └── components/
-            ├── auth-form.tsx    sign in/up form + OAuth buttons (calls Express)
-            └── dashboard-client.tsx  calls the Express API
+            ├── auth-form.tsx     sign in/up form + OAuth buttons (calls Express)
+            ├── dashboard/
+            │   ├── dashboard-shell.tsx   inbox, replies, WhatsApp, activity, settings
+            │   └── dashboard-data.ts     demo email data (frontend only)
+            └── landing/          marketing sections + dashboard preview
 ```
 
 ---

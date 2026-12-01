@@ -5,9 +5,8 @@ import axios from "axios";
  * suffix — the suffix is appended below so request paths can stay relative
  * to the API root (e.g. `api.post("/user/register")` → `<origin>/api/user/register`).
  *
- * `NEXT_PUBLIC_API_URL` may be configured with or without `/api`; both work,
- * and `dashboard-client.tsx` keeps building its own `<origin>/api/me` URLs from
- * the raw value.
+ * `NEXT_PUBLIC_API_URL` may be configured with or without `/api`; both work
+ * because the suffix is stripped before `BASE_URL` is built.
  */
 const API_ORIGIN = (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000")
   .trim()
