@@ -1,8 +1,8 @@
 import { redirect } from "next/navigation";
 import { auth } from "@/auth";
-import { DashboardClient } from "@/components/dashboard-client";
+import { DashboardShell } from "@/components/dashboard/dashboard-shell";
 
-export const metadata = { title: "Dashboard · Auth Starter" };
+export const metadata = { title: "Dashboard · EmailBot" };
 
 export const instant = false;
 
@@ -14,9 +14,12 @@ export default async function DashboardPage() {
   }
 
   return (
-    <main className="mx-auto w-full max-w-2xl px-4 py-12">
-      <h1 className="text-2xl font-bold tracking-tight">Dashboard</h1>
-      <DashboardClient user={session.user} />
-    </main>
+    <DashboardShell
+      user={{
+        name: session.user.name,
+        email: session.user.email,
+        image: session.user.image,
+      }}
+    />
   );
 }
