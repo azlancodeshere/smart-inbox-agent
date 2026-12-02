@@ -1253,33 +1253,33 @@ function InboxView({
                 type="button"
                 onClick={onOpenSettings}
                 aria-label="Open WhatsApp settings"
-                className="text-[10px] text-blue-400 hover:text-blue-300"
+                className="text-[10px] text-blue-600 hover:text-blue-700"
               >
                 Settings
               </button>
             }
           >
             <div className="p-4">
-              <div className="flex items-center gap-2 text-xs font-medium text-emerald-400">
+              <div className="flex items-center gap-2 text-xs font-medium text-emerald-600">
                 <span className="relative flex h-1.5 w-1.5">
-                  <span className="eb-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400" />
-                  <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                  <span className="eb-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500" />
+                  <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-500" />
                 </span>
                 Connected
               </div>
-              <p className="mt-1 text-xs text-slate-300">{settingsPhone}</p>
+              <p className="mt-1 text-xs text-slate-700">{settingsPhone}</p>
 
-              <div className="mt-4 rounded-lg border border-white/[0.06] bg-black/20 p-3">
-                <p className="text-[10px] uppercase tracking-wider text-slate-600">
+              <div className="mt-4 rounded-lg border border-slate-200 bg-slate-50 p-3">
+                <p className="text-[10px] uppercase tracking-wider text-slate-500">
                   This email
                 </p>
                 {selected.whatsapp ? (
                   <div className="mt-2 flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1.5 text-[11px] text-emerald-400">
+                    <span className="inline-flex items-center gap-1.5 text-[11px] text-emerald-600">
                       <CheckCircle2 className="h-3.5 w-3.5" />
                       {selected.whatsapp.status}
                     </span>
-                    <span className="text-[10px] text-slate-600">
+                    <span className="text-[10px] text-slate-500">
                       {selected.whatsapp.time}
                     </span>
                   </div>
@@ -1293,12 +1293,12 @@ function InboxView({
               <button
                 type="button"
                 onClick={() => onForward(selected.id)}
-                className="mt-3 flex w-full items-center justify-center gap-2 rounded-lg border border-violet-500/25 bg-violet-500/10 px-3 py-2.5 text-xs font-medium text-violet-200 transition hover:bg-violet-500/20"
+                className="mt-3 flex w-full items-center justify-center gap-2 rounded-lg border border-violet-200 bg-violet-50 px-3 py-2.5 text-xs font-medium text-violet-700 transition hover:bg-violet-100"
               >
                 <MessageCircle className="h-3.5 w-3.5" />
                 Forward summary
               </button>
-              <p className="mt-2 text-[10px] leading-4 text-slate-600">
+              <p className="mt-2 text-[10px] leading-4 text-slate-500">
                 High-priority emails are forwarded automatically when enabled.
               </p>
             </div>
@@ -1311,13 +1311,13 @@ function InboxView({
               <button
                 type="button"
                 onClick={onOpenActivity}
-                className="text-[10px] text-blue-400 hover:text-blue-300"
+                className="text-[10px] text-blue-600 hover:text-blue-700"
               >
                 View all
               </button>
             }
           >
-            <div className="divide-y divide-white/[0.05]">
+            <div className="divide-y divide-slate-200">
               {activity.slice(0, 4).map((event) => {
                 const Icon = activityIcons[event.icon];
                 return (
@@ -1328,10 +1328,10 @@ function InboxView({
                       <Icon className="h-3 w-3" />
                     </span>
                     <div className="min-w-0">
-                      <p className="truncate text-[11px] font-medium text-slate-300">
+                      <p className="truncate text-[11px] font-medium text-slate-700">
                         {event.title}
                       </p>
-                      <p className="text-[10px] text-slate-600">{event.time}</p>
+                      <p className="text-[10px] text-slate-500">{event.time}</p>
                     </div>
                   </div>
                 );
@@ -1339,12 +1339,12 @@ function InboxView({
             </div>
           </Panel>
 
-          <div className="rounded-2xl border border-blue-500/15 bg-gradient-to-b from-blue-500/[0.07] to-transparent p-4">
-            <div className="flex items-center gap-2 text-xs font-semibold text-blue-300">
+          <div className="rounded-2xl border border-blue-200 bg-gradient-to-b from-blue-50 to-transparent p-4">
+            <div className="flex items-center gap-2 text-xs font-semibold text-blue-700">
               <ShieldCheck className="h-4 w-4" />
               You&apos;re in control
             </div>
-            <p className="mt-2 text-[11px] leading-5 text-slate-400">
+            <p className="mt-2 text-[11px] leading-5 text-slate-600">
               Nothing is sent without your approval. Review, edit, or regenerate
               every reply before it goes out.
             </p>
@@ -1381,7 +1381,7 @@ function RepliesView({
           return (
             <section
               key={email.id}
-              className="flex flex-col rounded-2xl border border-white/[0.07] bg-white/[0.025] p-4"
+              className="flex flex-col rounded-2xl border border-slate-200 bg-white p-4"
             >
               <div className="flex items-start gap-3">
                 <span
@@ -1390,7 +1390,7 @@ function RepliesView({
                   {email.sender.initials}
                 </span>
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm font-semibold text-white">
+                  <p className="truncate text-sm font-semibold text-slate-900">
                     {email.sender.name}
                   </p>
                   <p className="truncate text-[11px] text-slate-500">
@@ -1399,12 +1399,12 @@ function RepliesView({
                 </div>
                 <StatusBadge status={email.status} />
               </div>
-              <p className="mt-3 line-clamp-4 rounded-lg border border-white/[0.06] bg-black/20 p-3 text-xs leading-5 text-slate-400">
+              <p className="mt-3 line-clamp-4 rounded-lg border border-slate-200 bg-slate-50 p-3 text-xs leading-5 text-slate-600">
                 {drafts[email.id] ?? email.draft}
               </p>
               <div className="mt-4 flex flex-wrap items-center gap-2">
                 {isSent ? (
-                  <span className="inline-flex items-center gap-1.5 text-[11px] text-emerald-400">
+                  <span className="inline-flex items-center gap-1.5 text-[11px] text-emerald-600">
                     <CheckCircle2 className="h-3.5 w-3.5" /> Sent
                   </span>
                 ) : (
@@ -1419,7 +1419,7 @@ function RepliesView({
                     <button
                       type="button"
                       onClick={() => onRegenerate(email.id)}
-                      className="rounded-lg border border-white/10 px-3 py-2 text-[11px] text-slate-300 hover:bg-white/5"
+                      className="rounded-lg border border-slate-200 px-3 py-2 text-[11px] text-slate-700 hover:bg-slate-100"
                     >
                       Regenerate
                     </button>
@@ -1428,7 +1428,7 @@ function RepliesView({
                 <button
                   type="button"
                   onClick={() => onInspect(email.id)}
-                  className="ml-auto text-[11px] text-blue-400 hover:text-blue-300"
+                  className="ml-auto text-[11px] text-blue-600 hover:text-blue-700"
                 >
                   Open inbox →
                 </button>
@@ -1460,46 +1460,46 @@ function WhatsAppView({
       <Header title="WhatsApp alerts" subtitle="Delivery log and connected number" />
 
       <div className="grid gap-4 lg:grid-cols-3">
-        <section className="rounded-2xl border border-emerald-500/15 bg-gradient-to-br from-emerald-500/[0.06] to-transparent p-5 lg:col-span-2">
+        <section className="rounded-2xl border border-emerald-200 bg-gradient-to-br from-emerald-50 to-transparent p-5 lg:col-span-2">
           <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
             Connected account
           </p>
           <div className="mt-3 flex items-center gap-3">
-            <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-400 ring-1 ring-emerald-500/25">
+            <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-100 text-emerald-600 ring-1 ring-emerald-200">
               <MessageCircle className="h-5 w-5" />
             </span>
             <div>
-              <p className="text-lg font-semibold text-white">{phone}</p>
-              <p className="flex items-center gap-1.5 text-xs text-emerald-400">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+              <p className="text-lg font-semibold text-slate-900">{phone}</p>
+              <p className="flex items-center gap-1.5 text-xs text-emerald-600">
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
                 Active · sending enabled
               </p>
             </div>
           </div>
-          <p className="mt-4 max-w-lg text-xs leading-5 text-slate-400">
+          <p className="mt-4 max-w-lg text-xs leading-5 text-slate-600">
             AI summaries of high-priority emails are delivered here automatically.
             You can also forward any email manually from the inbox.
           </p>
         </section>
 
-        <section className="rounded-2xl border border-white/[0.07] bg-white/[0.025] p-5">
+        <section className="rounded-2xl border border-slate-200 bg-white p-5">
           <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
             Delivery stats
           </p>
           <div className="mt-3 space-y-3">
             <div className="flex items-center justify-between text-xs">
-              <span className="text-slate-400">Messages sent today</span>
-              <span className="font-semibold text-white">{deliveries.length}</span>
+              <span className="text-slate-600">Messages sent today</span>
+              <span className="font-semibold text-slate-900">{deliveries.length}</span>
             </div>
             <div className="flex items-center justify-between text-xs">
-              <span className="text-slate-400">Delivered</span>
-              <span className="font-semibold text-emerald-400">
+              <span className="text-slate-600">Delivered</span>
+              <span className="font-semibold text-emerald-600">
                 {deliveries.filter((item) => item.whatsapp?.status === "Delivered").length}
               </span>
             </div>
             <div className="flex items-center justify-between text-xs">
-              <span className="text-slate-400">Pending</span>
-              <span className="font-semibold text-amber-400">
+              <span className="text-slate-600">Pending</span>
+              <span className="font-semibold text-amber-600">
                 {deliveries.filter((item) => item.whatsapp?.status !== "Delivered").length}
               </span>
             </div>
@@ -1511,7 +1511,7 @@ function WhatsAppView({
         <div className="eb-scroll overflow-x-auto">
           <table className="w-full min-w-[640px] text-left text-xs">
             <thead>
-              <tr className="border-b border-white/[0.06] text-[10px] uppercase tracking-wider text-slate-600">
+              <tr className="border-b border-slate-200 text-[10px] uppercase tracking-wider text-slate-500">
                 <th className="px-4 py-3 font-medium">Email</th>
                 <th className="px-4 py-3 font-medium">Recipient</th>
                 <th className="px-4 py-3 font-medium">Status</th>
@@ -1519,26 +1519,26 @@ function WhatsAppView({
                 <th className="px-4 py-3 font-medium text-right">Action</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/[0.05]">
+            <tbody className="divide-y divide-slate-200">
               {deliveries.map((email) => (
-                <tr key={email.id} className="hover:bg-white/[0.02]">
+                <tr key={email.id} className="hover:bg-slate-50">
                   <td className="px-4 py-3">
-                    <p className="max-w-[240px] truncate font-medium text-slate-200">
+                    <p className="max-w-[240px] truncate font-medium text-slate-800">
                       {email.subject}
                     </p>
-                    <p className="text-[10px] text-slate-600">{email.ref}</p>
+                    <p className="text-[10px] text-slate-500">{email.ref}</p>
                   </td>
-                  <td className="px-4 py-3 text-slate-400">
+                  <td className="px-4 py-3 text-slate-600">
                     {email.whatsapp?.recipient}
                   </td>
                   <td className="px-4 py-3">
                     <span
                       className={`rounded-md border px-2 py-0.5 text-[10px] ${
                         email.whatsapp?.status === "Delivered"
-                          ? "border-emerald-500/25 bg-emerald-500/10 text-emerald-300"
+                          ? "border-emerald-200 bg-emerald-50 text-emerald-700"
                           : email.whatsapp?.status === "Sent"
-                            ? "border-blue-500/25 bg-blue-500/10 text-blue-300"
-                            : "border-amber-500/25 bg-amber-500/10 text-amber-300"
+                            ? "border-blue-200 bg-blue-50 text-blue-700"
+                            : "border-amber-200 bg-amber-50 text-amber-700"
                       }`}
                     >
                       {email.whatsapp?.status}
@@ -1549,7 +1549,7 @@ function WhatsAppView({
                     <button
                       type="button"
                       onClick={() => onForward(email.id)}
-                      className="text-[11px] text-blue-400 hover:text-blue-300"
+                      className="text-[11px] text-blue-600 hover:text-blue-700"
                     >
                       Resend
                     </button>
@@ -1579,7 +1579,7 @@ function ActivityView({ activity }: { activity: ActivityEvent[] }) {
             return (
               <li key={event.id} className="relative flex gap-4 pb-6 last:pb-0">
                 {index !== activity.length - 1 && (
-                  <span className="absolute left-[15px] top-8 h-[calc(100%-1.5rem)] w-px bg-white/[0.08]" />
+                  <span className="absolute left-[15px] top-8 h-[calc(100%-1.5rem)] w-px bg-slate-100" />
                 )}
                 <span
                   className={`relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ring-1 ${iconTones[event.tone]}`}
@@ -1588,8 +1588,8 @@ function ActivityView({ activity }: { activity: ActivityEvent[] }) {
                 </span>
                 <div className="min-w-0 pt-0.5">
                   <div className="flex flex-wrap items-center gap-2">
-                    <p className="text-xs font-semibold text-slate-200">{event.title}</p>
-                    <span className="text-[10px] text-slate-600">{event.time}</span>
+                    <p className="text-xs font-semibold text-slate-800">{event.title}</p>
+                    <span className="text-[10px] text-slate-500">{event.time}</span>
                   </div>
                   <p className="mt-1 truncate text-xs text-slate-500">{event.detail}</p>
                 </div>
@@ -1626,7 +1626,7 @@ function SettingsView({
       <Header title="Settings" subtitle="Tune how your assistant works" />
       <div className="grid gap-4 lg:grid-cols-2">
         <Panel title="Automation rules" icon={Zap}>
-          <div className="divide-y divide-white/[0.06] px-4">
+          <div className="divide-y divide-slate-200 px-4">
             <Toggle
               checked={settings.autoForward}
               onChange={() => onToggle("autoForward")}
@@ -1659,7 +1659,7 @@ function SettingsView({
             <div className="p-4">
               <label
                 htmlFor="whatsapp-number"
-                className="text-[11px] font-medium text-slate-400"
+                className="text-[11px] font-medium text-slate-600"
               >
                 Delivery number
               </label>
@@ -1667,7 +1667,7 @@ function SettingsView({
                 id="whatsapp-number"
                 value={settings.phone}
                 onChange={(event) => onPhone(event.target.value)}
-                className="mt-2 w-full rounded-lg border border-white/10 bg-black/25 px-3 py-2.5 text-sm text-slate-200 outline-none focus:border-blue-500/40"
+                className="mt-2 w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm text-slate-800 outline-none focus:border-blue-400"
               />
               <p className="mt-2 text-[11px] leading-5 text-slate-500">
                 AI summaries and notification alerts are sent to this number.
@@ -1678,16 +1678,16 @@ function SettingsView({
           <Panel title="Connection" icon={ShieldCheck}>
             <div className="space-y-3 p-4">
               <div className="flex items-center justify-between text-xs">
-                <span className="text-slate-400">WhatsApp</span>
-                <span className="text-emerald-400">Connected</span>
+                <span className="text-slate-600">WhatsApp</span>
+                <span className="text-emerald-600">Connected</span>
               </div>
               <div className="flex items-center justify-between text-xs">
-                <span className="text-slate-400">Email account</span>
-                <span className="text-emerald-400">Connected</span>
+                <span className="text-slate-600">Email account</span>
+                <span className="text-emerald-600">Connected</span>
               </div>
               <div className="flex items-center justify-between text-xs">
-                <span className="text-slate-400">AI worker</span>
-                <span className="text-emerald-400">3 queues online</span>
+                <span className="text-slate-600">AI worker</span>
+                <span className="text-emerald-600">3 queues online</span>
               </div>
             </div>
           </Panel>
@@ -1703,7 +1703,7 @@ function Header({ title, subtitle }: { title: string; subtitle: string }) {
       <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-500">
         Workspace
       </p>
-      <h1 className="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">
+      <h1 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
         {title}
       </h1>
       <p className="mt-1 text-sm text-slate-500">{subtitle}</p>
