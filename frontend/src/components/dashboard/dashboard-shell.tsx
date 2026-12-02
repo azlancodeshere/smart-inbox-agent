@@ -47,26 +47,26 @@ interface DashboardUser {
 }
 
 const avatarTones: Record<Tone, string> = {
-  blue: "bg-blue-500/25 text-blue-100 ring-blue-400/20",
-  sky: "bg-sky-500/25 text-sky-100 ring-sky-400/20",
-  violet: "bg-violet-500/25 text-violet-100 ring-violet-400/20",
-  amber: "bg-amber-500/25 text-amber-100 ring-amber-400/20",
-  slate: "bg-white/10 text-slate-300 ring-white/10",
+  blue: "bg-blue-100 text-blue-700 ring-blue-200",
+  sky: "bg-sky-100 text-sky-700 ring-sky-200",
+  violet: "bg-violet-100 text-violet-700 ring-violet-200",
+  amber: "bg-amber-100 text-amber-700 ring-amber-200",
+  slate: "bg-slate-100 text-slate-600 ring-slate-200",
 };
 
 const iconTones: Record<Tone, string> = {
-  blue: "bg-blue-500/10 text-blue-400 ring-blue-500/20",
-  sky: "bg-sky-500/10 text-sky-400 ring-sky-500/20",
-  violet: "bg-violet-500/10 text-violet-400 ring-violet-500/20",
-  amber: "bg-amber-500/10 text-amber-400 ring-amber-500/20",
-  slate: "bg-white/5 text-slate-400 ring-white/10",
+  blue: "bg-blue-50 text-blue-600 ring-blue-200",
+  sky: "bg-sky-50 text-sky-600 ring-sky-200",
+  violet: "bg-violet-50 text-violet-600 ring-violet-200",
+  amber: "bg-amber-50 text-amber-600 ring-amber-200",
+  slate: "bg-slate-100 text-slate-600 ring-slate-200",
 };
 
 const statTones: Record<string, string> = {
-  blue: "bg-blue-500/10 text-blue-400",
-  violet: "bg-violet-500/10 text-violet-400",
-  amber: "bg-amber-500/10 text-amber-400",
-  sky: "bg-sky-500/10 text-sky-400",
+  blue: "bg-blue-50 text-blue-600",
+  violet: "bg-violet-50 text-violet-600",
+  amber: "bg-amber-50 text-amber-600",
+  sky: "bg-sky-50 text-sky-600",
 };
 
 const statIcons: Record<string, LucideIcon> = {
@@ -79,26 +79,26 @@ const statIcons: Record<string, LucideIcon> = {
 const priorityMeta: Record<Priority, { label: string; className: string; icon: LucideIcon }> = {
   high: {
     label: "High",
-    className: "border-amber-500/25 bg-amber-500/10 text-amber-300",
+    className: "border-amber-200 bg-amber-50 text-amber-700",
     icon: Zap,
   },
   medium: {
     label: "Medium",
-    className: "border-orange-500/25 bg-orange-500/10 text-orange-300",
+    className: "border-orange-200 bg-orange-50 text-orange-700",
     icon: ActivityIcon,
   },
   low: {
     label: "Low",
-    className: "border-slate-500/25 bg-slate-500/10 text-slate-400",
+    className: "border-slate-200 bg-slate-100 text-slate-600",
     icon: Clock3,
   },
 };
 
 const statusClass: Record<MailStatus, string> = {
-  New: "border-blue-500/25 bg-blue-500/10 text-blue-300",
-  Reviewed: "border-white/10 bg-white/5 text-slate-400",
-  Replied: "border-emerald-500/25 bg-emerald-500/10 text-emerald-300",
-  Forwarded: "border-violet-500/25 bg-violet-500/10 text-violet-300",
+  New: "border-blue-200 bg-blue-50 text-blue-700",
+  Reviewed: "border-slate-200 bg-slate-100 text-slate-600",
+  Replied: "border-emerald-200 bg-emerald-50 text-emerald-700",
+  Forwarded: "border-violet-200 bg-violet-50 text-violet-700",
 };
 
 const activityIcons: Record<ActivityEvent["icon"], LucideIcon> = {
@@ -305,25 +305,25 @@ export function DashboardShell({ user }: { user: DashboardUser }) {
   }
 
   return (
-    <div className="relative flex min-h-screen bg-[#070809] text-slate-200">
+    <div className="relative flex min-h-screen bg-[#F6F7F9] text-slate-800">
       <div
         aria-hidden
         className="pointer-events-none fixed inset-0 -z-0 overflow-hidden"
       >
-        <div className="eb-grid absolute inset-0 opacity-40" />
-        <div className="absolute -left-40 -top-40 h-[420px] w-[420px] rounded-full bg-blue-700/10 blur-[140px]" />
-        <div className="absolute -right-40 top-1/3 h-[420px] w-[420px] rounded-full bg-violet-700/10 blur-[160px]" />
+        <div className="eb-grid-light absolute inset-0 opacity-70" />
+        <div className="absolute -left-40 -top-40 h-[420px] w-[420px] rounded-full bg-blue-200/40 blur-[140px]" />
+        <div className="absolute -right-40 top-1/3 h-[420px] w-[420px] rounded-full bg-violet-200/40 blur-[160px]" />
       </div>
 
       {/* -------------------------------------------------------------- */}
       {/* Sidebar                                                         */}
       {/* -------------------------------------------------------------- */}
-      <aside className="sticky top-0 hidden h-screen w-60 shrink-0 flex-col border-r border-white/[0.07] bg-[#090A0D]/90 px-3 py-5 backdrop-blur-xl lg:flex">
+      <aside className="sticky top-0 hidden h-screen w-60 shrink-0 flex-col border-r border-slate-200 bg-white/90 px-3 py-5 backdrop-blur-xl lg:flex">
         <div className="px-2">
           <SidebarLogo />
         </div>
 
-        <p className="px-3 pb-2 pt-8 text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-600">
+        <p className="px-3 pb-2 pt-8 text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-500">
           Workspace
         </p>
         <nav className="flex flex-col gap-1">
@@ -335,13 +335,13 @@ export function DashboardShell({ user }: { user: DashboardUser }) {
               aria-current={view === item.key ? "page" : undefined}
               className={`flex items-center justify-between rounded-lg px-3 py-2.5 text-sm transition ${
                 view === item.key
-                  ? "bg-blue-500/10 text-white ring-1 ring-inset ring-blue-500/20"
-                  : "text-slate-500 hover:bg-white/5 hover:text-slate-200"
+                  ? "bg-blue-50 text-slate-900 ring-1 ring-inset ring-blue-200"
+                  : "text-slate-500 hover:bg-slate-100 hover:text-slate-900"
               }`}
             >
               <span className="flex items-center gap-2.5">
                 <item.icon
-                  className={`h-4 w-4 ${view === item.key ? "text-blue-400" : ""}`}
+                  className={`h-4 w-4 ${view === item.key ? "text-blue-600" : ""}`}
                 />
                 {item.label}
               </span>
@@ -349,8 +349,8 @@ export function DashboardShell({ user }: { user: DashboardUser }) {
                 <span
                   className={`rounded px-1.5 py-0.5 text-[10px] font-medium ${
                     view === item.key
-                      ? "bg-blue-500/15 text-blue-300"
-                      : "bg-white/5 text-slate-500"
+                      ? "bg-blue-100 text-blue-700"
+                      : "bg-slate-100 text-slate-500"
                   }`}
                 >
                   {item.count}
@@ -361,21 +361,21 @@ export function DashboardShell({ user }: { user: DashboardUser }) {
         </nav>
 
         <div className="mt-auto space-y-3">
-          <div className="rounded-xl border border-white/[0.07] bg-white/[0.02] p-3">
-            <div className="flex items-center gap-2 text-[11px] font-medium text-slate-300">
+          <div className="rounded-xl border border-slate-200 bg-slate-50 p-3">
+            <div className="flex items-center gap-2 text-[11px] font-medium text-slate-700">
               <span className="relative flex h-1.5 w-1.5">
-                <span className="eb-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400" />
-                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                <span className="eb-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500" />
+                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-500" />
               </span>
               Workers online
             </div>
             <p className="mt-1 text-[11px] text-slate-500">3 queues running</p>
           </div>
 
-          <div className="flex items-center gap-2.5 rounded-xl border border-white/[0.07] bg-white/[0.02] p-2.5">
+          <div className="flex items-center gap-2.5 rounded-xl border border-slate-200 bg-slate-50 p-2.5">
             <Avatar user={user} size="sm" />
             <div className="min-w-0 flex-1">
-              <p className="truncate text-xs font-medium text-slate-200">
+              <p className="truncate text-xs font-medium text-slate-800">
                 {user.name ?? "Your account"}
               </p>
               <p className="truncate text-[10px] text-slate-500">{user.email}</p>
@@ -385,7 +385,7 @@ export function DashboardShell({ user }: { user: DashboardUser }) {
               onClick={() => signOut({ callbackUrl: "/login" })}
               aria-label="Sign out"
               title="Sign out"
-              className="rounded-md p-1.5 text-slate-500 transition hover:bg-white/5 hover:text-slate-200"
+              className="rounded-md p-1.5 text-slate-500 transition hover:bg-slate-100 hover:text-slate-900"
             >
               <LogOut className="h-3.5 w-3.5" />
             </button>
@@ -402,16 +402,16 @@ export function DashboardShell({ user }: { user: DashboardUser }) {
             type="button"
             aria-label="Close navigation"
             onClick={() => setMobileNav(false)}
-            className="absolute inset-0 bg-black/70 backdrop-blur-sm"
+            className="absolute inset-0 bg-slate-900/60 backdrop-blur-sm"
           />
-          <aside className="absolute inset-y-0 left-0 flex w-72 flex-col border-r border-white/10 bg-[#090A0D] px-3 py-5">
+          <aside className="absolute inset-y-0 left-0 flex w-72 flex-col border-r border-slate-200 bg-white px-3 py-5">
             <div className="flex items-center justify-between px-2">
               <SidebarLogo />
               <button
                 type="button"
                 onClick={() => setMobileNav(false)}
                 aria-label="Close navigation"
-                className="rounded-lg p-2 text-slate-400 hover:bg-white/5"
+                className="rounded-lg p-2 text-slate-600 hover:bg-slate-100"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -424,8 +424,8 @@ export function DashboardShell({ user }: { user: DashboardUser }) {
                   onClick={() => navigate(item.key)}
                   className={`flex items-center justify-between rounded-lg px-3 py-3 text-sm transition ${
                     view === item.key
-                      ? "bg-blue-500/10 text-white ring-1 ring-inset ring-blue-500/20"
-                      : "text-slate-400 hover:bg-white/5"
+                      ? "bg-blue-50 text-slate-900 ring-1 ring-inset ring-blue-200"
+                      : "text-slate-600 hover:bg-slate-100"
                   }`}
                 >
                   <span className="flex items-center gap-2.5">
@@ -441,7 +441,7 @@ export function DashboardShell({ user }: { user: DashboardUser }) {
             <button
               type="button"
               onClick={() => signOut({ callbackUrl: "/login" })}
-              className="mt-auto rounded-lg border border-white/10 px-3 py-2.5 text-sm text-slate-300 hover:bg-white/5"
+              className="mt-auto rounded-lg border border-slate-200 px-3 py-2.5 text-sm text-slate-700 hover:bg-slate-100"
             >
               Sign out
             </button>
@@ -453,18 +453,18 @@ export function DashboardShell({ user }: { user: DashboardUser }) {
       {/* Main column                                                     */}
       {/* -------------------------------------------------------------- */}
       <div className="relative z-10 flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-white/[0.07] bg-[#070809]/85 px-4 backdrop-blur-xl sm:px-6">
+        <header className="sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-slate-200 bg-white/85 px-4 backdrop-blur-xl sm:px-6">
           <button
             type="button"
             onClick={() => setMobileNav(true)}
             aria-label="Open navigation"
-            className="rounded-lg border border-white/10 p-2 text-slate-300 hover:bg-white/5 lg:hidden"
+            className="rounded-lg border border-slate-200 p-2 text-slate-700 hover:bg-slate-100 lg:hidden"
           >
             <Menu className="h-4 w-4" />
           </button>
 
           <div className="min-w-0">
-            <p className="truncate text-sm font-semibold text-white">
+            <p className="truncate text-sm font-semibold text-slate-900">
               {viewTitles[view].title}
             </p>
             <p className="hidden truncate text-[11px] text-slate-500 sm:block">
@@ -473,31 +473,31 @@ export function DashboardShell({ user }: { user: DashboardUser }) {
           </div>
 
           <div className="ml-auto flex items-center gap-2 sm:gap-3">
-            <label className="hidden items-center gap-2 rounded-lg border border-white/[0.08] bg-white/[0.03] px-3 py-2 md:flex">
+            <label className="hidden items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 md:flex">
               <Search className="h-3.5 w-3.5 text-slate-500" />
               <input
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder="Search emails…"
                 aria-label="Search emails"
-                className="w-40 bg-transparent text-xs text-slate-200 outline-none placeholder:text-slate-600 xl:w-52"
+                className="w-40 bg-transparent text-xs text-slate-800 outline-none placeholder:text-slate-400 xl:w-52"
               />
               {query && (
                 <button
                   type="button"
                   onClick={() => setQuery("")}
                   aria-label="Clear search"
-                  className="text-slate-500 hover:text-slate-200"
+                  className="text-slate-500 hover:text-slate-900"
                 >
                   <X className="h-3 w-3" />
                 </button>
               )}
             </label>
 
-            <span className="hidden items-center gap-1.5 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-2.5 py-1 text-[11px] font-medium text-emerald-400 sm:inline-flex">
+            <span className="hidden items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[11px] font-medium text-emerald-600 sm:inline-flex">
               <span className="relative flex h-1.5 w-1.5">
-                <span className="eb-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400" />
-                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                <span className="eb-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500" />
+                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-500" />
               </span>
               Live
             </span>
@@ -511,10 +511,10 @@ export function DashboardShell({ user }: { user: DashboardUser }) {
                 }}
                 aria-label="Notifications"
                 aria-expanded={notificationsOpen}
-                className="relative rounded-lg border border-white/[0.08] bg-white/[0.03] p-2 text-slate-400 transition hover:text-white"
+                className="relative rounded-lg border border-slate-200 bg-slate-50 p-2 text-slate-600 transition hover:text-slate-900"
               >
                 <Bell className="h-4 w-4" />
-                <span className="absolute right-1.5 top-1.5 h-1.5 w-1.5 rounded-full bg-blue-400 ring-2 ring-[#070809]" />
+                <span className="absolute right-1.5 top-1.5 h-1.5 w-1.5 rounded-full bg-blue-500 ring-2 ring-white" />
               </button>
               {notificationsOpen && (
                 <>
@@ -524,12 +524,12 @@ export function DashboardShell({ user }: { user: DashboardUser }) {
                     onClick={() => setNotificationsOpen(false)}
                     className="fixed inset-0 z-30 cursor-default"
                   />
-                  <div className="absolute right-0 z-40 mt-2 w-80 overflow-hidden rounded-xl border border-white/10 bg-[#0D0F14] shadow-2xl shadow-black/60">
-                    <div className="flex items-center justify-between border-b border-white/[0.07] px-4 py-3">
-                      <p className="text-xs font-semibold text-white">Notifications</p>
+                  <div className="absolute right-0 z-40 mt-2 w-80 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-2xl shadow-slate-400/20">
+                    <div className="flex items-center justify-between border-b border-slate-200 px-4 py-3">
+                      <p className="text-xs font-semibold text-slate-900">Notifications</p>
                       <span className="text-[10px] text-slate-500">Recent</span>
                     </div>
-                    <div className="eb-scroll max-h-80 divide-y divide-white/[0.05] overflow-y-auto">
+                    <div className="eb-scroll max-h-80 divide-y divide-slate-200 overflow-y-auto">
                       {activity.slice(0, 5).map((event) => {
                         const Icon = activityIcons[event.icon];
                         return (
@@ -540,13 +540,13 @@ export function DashboardShell({ user }: { user: DashboardUser }) {
                               <Icon className="h-3.5 w-3.5" />
                             </span>
                             <div className="min-w-0">
-                              <p className="truncate text-xs font-medium text-slate-200">
+                              <p className="truncate text-xs font-medium text-slate-800">
                                 {event.title}
                               </p>
                               <p className="truncate text-[11px] text-slate-500">
                                 {event.detail}
                               </p>
-                              <p className="mt-0.5 text-[10px] text-slate-600">
+                              <p className="mt-0.5 text-[10px] text-slate-500">
                                 {event.time}
                               </p>
                             </div>
@@ -568,7 +568,7 @@ export function DashboardShell({ user }: { user: DashboardUser }) {
                 }}
                 aria-label="Account menu"
                 aria-expanded={userMenuOpen}
-                className="flex items-center gap-1.5 rounded-lg border border-white/[0.08] bg-white/[0.03] p-1 pr-2 text-slate-300 transition hover:bg-white/[0.06]"
+                className="flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 p-1 pr-2 text-slate-700 transition hover:bg-slate-200"
               >
                 <Avatar user={user} size="xs" />
                 <ChevronDown className="h-3 w-3 text-slate-500" />
@@ -581,27 +581,27 @@ export function DashboardShell({ user }: { user: DashboardUser }) {
                     onClick={() => setUserMenuOpen(false)}
                     className="fixed inset-0 z-30 cursor-default"
                   />
-                  <div className="absolute right-0 z-40 mt-2 w-56 rounded-xl border border-white/10 bg-[#0D0F14] p-1.5 shadow-2xl shadow-black/60">
+                  <div className="absolute right-0 z-40 mt-2 w-56 rounded-xl border border-slate-200 bg-white p-1.5 shadow-2xl shadow-slate-400/20">
                     <div className="px-2.5 py-2">
-                      <p className="truncate text-xs font-medium text-white">
+                      <p className="truncate text-xs font-medium text-slate-900">
                         {user.name ?? "Your account"}
                       </p>
                       <p className="truncate text-[11px] text-slate-500">
                         {user.email}
                       </p>
                     </div>
-                    <div className="my-1 h-px bg-white/[0.06]" />
+                    <div className="my-1 h-px bg-slate-200" />
                     <button
                       type="button"
                       onClick={() => navigate("settings")}
-                      className="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-left text-xs text-slate-300 hover:bg-white/5"
+                      className="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-left text-xs text-slate-700 hover:bg-slate-100"
                     >
                       <SettingsIcon className="h-3.5 w-3.5" /> Settings
                     </button>
                     <button
                       type="button"
                       onClick={() => signOut({ callbackUrl: "/login" })}
-                      className="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-left text-xs text-red-400 hover:bg-red-500/10"
+                      className="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-left text-xs text-red-600 hover:bg-red-50"
                     >
                       <LogOut className="h-3.5 w-3.5" /> Sign out
                     </button>
@@ -680,8 +680,8 @@ export function DashboardShell({ user }: { user: DashboardUser }) {
       </div>
 
       {toast && (
-        <div className="fixed bottom-6 right-6 z-[60] flex items-center gap-2 rounded-xl border border-emerald-500/20 bg-[#101418] px-4 py-3 text-sm text-slate-100 shadow-2xl shadow-black/60">
-          <CheckCircle2 className="h-4 w-4 text-emerald-400" />
+        <div className="fixed bottom-6 right-6 z-[60] flex items-center gap-2 rounded-xl border border-emerald-200 bg-white px-4 py-3 text-sm text-slate-900 shadow-2xl shadow-slate-400/20">
+          <CheckCircle2 className="h-4 w-4 text-emerald-600" />
           {toast}
         </div>
       )}
@@ -696,11 +696,11 @@ export function DashboardShell({ user }: { user: DashboardUser }) {
 function SidebarLogo() {
   return (
     <Link href="/" className="inline-flex items-center gap-2.5" aria-label="EmailBot home">
-      <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-violet-500 to-blue-500 shadow-lg shadow-blue-900/30">
+      <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-violet-500 to-blue-500 shadow-lg shadow-blue-200/50">
         <Bot className="h-4.5 w-4.5 text-white" />
       </span>
-      <span className="text-base font-bold tracking-tight text-white">
-        Email<span className="text-blue-400">Bot</span>
+      <span className="text-base font-bold tracking-tight text-slate-900">
+        Email<span className="text-blue-600">Bot</span>
       </span>
     </Link>
   );
@@ -722,7 +722,7 @@ function Avatar({
       <img
         src={user.image}
         alt={user.name ?? "avatar"}
-        className={`${dimensions} shrink-0 rounded-full object-cover ring-1 ring-white/15`}
+        className={`${dimensions} shrink-0 rounded-full object-cover ring-1 ring-slate-200`}
       />
     );
   }
