@@ -750,11 +750,11 @@ function Panel({
 }) {
   return (
     <section
-      className={`rounded-2xl border border-white/[0.07] bg-white/[0.025] ${className}`}
+      className={`rounded-2xl border border-slate-200 bg-white ${className}`}
     >
-      <div className="flex items-center justify-between gap-2 border-b border-white/[0.06] px-4 py-3">
-        <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-          <Icon className="h-3.5 w-3.5 text-blue-400" />
+      <div className="flex items-center justify-between gap-2 border-b border-slate-200 px-4 py-3">
+        <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-slate-600">
+          <Icon className="h-3.5 w-3.5 text-blue-600" />
           {title}
         </div>
         {action}
@@ -789,7 +789,7 @@ function StatusBadge({ status }: { status: MailStatus }) {
 
 function ProgressBar({ value, tone }: { value: number; tone: "blue" | "amber" }) {
   return (
-    <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/[0.06]">
+    <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-200">
       <div
         className={`h-full rounded-full ${
           tone === "blue"
@@ -816,7 +816,7 @@ function Toggle({
   return (
     <div className="flex items-start justify-between gap-4 py-4">
       <div>
-        <p className="text-sm font-medium text-slate-200">{label}</p>
+        <p className="text-sm font-medium text-slate-800">{label}</p>
         <p className="mt-0.5 text-xs text-slate-500">{description}</p>
       </div>
       <button
@@ -826,11 +826,11 @@ function Toggle({
         aria-label={label}
         onClick={onChange}
         className={`relative mt-0.5 h-6 w-11 shrink-0 rounded-full transition ${
-          checked ? "bg-blue-500" : "bg-white/10"
+          checked ? "bg-blue-500" : "bg-slate-200"
         }`}
       >
         <span
-          className={`absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-all ${
+          className={`absolute top-0.5 h-5 w-5 rounded-full bg-white shadow ring-1 ring-slate-300 transition-all ${
             checked ? "left-[22px]" : "left-0.5"
           }`}
         />
@@ -893,19 +893,19 @@ function InboxView({
           <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-500">
             Workspace / Inbox
           </p>
-          <h1 className="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">
+          <h1 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
             Inbox overview
           </h1>
           <p className="mt-1 text-sm text-slate-500">Today · all mailboxes</p>
         </div>
         <div className="flex items-center gap-2">
-          <span className="rounded-lg border border-white/[0.08] bg-white/[0.03] px-3 py-2 text-xs text-slate-400">
+          <span className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-600">
             Last 7 days
           </span>
           <button
             type="button"
             onClick={onOpenSettings}
-            className="rounded-lg bg-gradient-to-r from-blue-600 to-violet-600 px-3.5 py-2 text-xs font-semibold text-white shadow-lg shadow-blue-900/30 transition hover:opacity-90"
+            className="rounded-lg bg-gradient-to-r from-blue-600 to-violet-600 px-3.5 py-2 text-xs font-semibold text-white shadow-lg shadow-blue-200/50 transition hover:opacity-90"
           >
             Configure automation
           </button>
@@ -918,7 +918,7 @@ function InboxView({
           return (
             <div
               key={stat.label}
-              className="rounded-xl border border-white/[0.07] bg-white/[0.025] p-4 transition hover:border-blue-500/20"
+              className="rounded-xl border border-slate-200 bg-white p-4 transition hover:border-blue-300"
             >
               <div className="flex items-start justify-between gap-2">
                 <p className="text-[11px] text-slate-500">{stat.label}</p>
@@ -926,7 +926,7 @@ function InboxView({
                   <Icon className="h-3.5 w-3.5" />
                 </span>
               </div>
-              <p className="mt-2 text-xl font-bold tracking-tight text-white">
+              <p className="mt-2 text-xl font-bold tracking-tight text-slate-900">
                 {stat.value}
               </p>
               <p className="mt-0.5 truncate text-[11px] text-slate-500">
@@ -943,23 +943,23 @@ function InboxView({
           title="Inbox"
           icon={Inbox}
           action={
-            <span className="rounded border border-white/10 bg-white/[0.04] px-1.5 py-0.5 text-[10px] text-slate-400">
+            <span className="rounded border border-slate-200 bg-slate-100 px-1.5 py-0.5 text-[10px] text-slate-600">
               {data.length}
             </span>
           }
           className="overflow-hidden"
         >
           <div className="eb-scroll space-y-1.5 overflow-x-hidden p-2.5 xl:max-h-[720px] xl:overflow-y-auto">
-            <label className="mb-1 flex items-center gap-2 rounded-lg border border-white/[0.07] bg-white/[0.02] px-2.5 py-2">
-              <Search className="h-3.5 w-3.5 text-slate-600" />
+            <label className="mb-1 flex items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-2">
+              <Search className="h-3.5 w-3.5 text-slate-500" />
               <input
                 value={query}
                 onChange={(event) => onQuery(event.target.value)}
                 placeholder="Filter this list…"
                 aria-label="Filter inbox"
-                className="min-w-0 flex-1 bg-transparent text-xs text-slate-200 outline-none placeholder:text-slate-600 xl:hidden"
+                className="min-w-0 flex-1 bg-transparent text-xs text-slate-800 outline-none placeholder:text-slate-400 xl:hidden"
               />
-              <span className="hidden text-[11px] text-slate-600 xl:block">
+              <span className="hidden text-[11px] text-slate-500 xl:block">
                 {query ? `Results for “${query}”` : "Sorted by newest"}
               </span>
             </label>
@@ -972,8 +972,8 @@ function InboxView({
                   onClick={() => onFilter(item)}
                   className={`rounded-md px-2 py-1 text-[10px] font-medium transition ${
                     filter === item
-                      ? "bg-blue-500/15 text-blue-300 ring-1 ring-inset ring-blue-500/20"
-                      : "text-slate-500 hover:bg-white/5 hover:text-slate-300"
+                      ? "bg-blue-100 text-blue-700 ring-1 ring-inset ring-blue-200"
+                      : "text-slate-500 hover:bg-slate-100 hover:text-slate-700"
                   }`}
                 >
                   {item}
@@ -996,8 +996,8 @@ function InboxView({
                   onClick={() => onSelect(email.id)}
                   className={`w-full rounded-lg border p-3 text-left transition ${
                     active
-                      ? "border-blue-500/30 bg-blue-500/[0.07]"
-                      : "border-transparent hover:border-white/10 hover:bg-white/[0.03]"
+                      ? "border-blue-300 bg-blue-50"
+                      : "border-transparent hover:border-slate-300 hover:bg-slate-50"
                   }`}
                 >
                   <div className="flex items-center gap-2.5">
@@ -1007,7 +1007,7 @@ function InboxView({
                       {email.sender.initials}
                     </span>
                     <div className="min-w-0 flex-1">
-                      <p className="truncate text-xs font-semibold text-white">
+                      <p className="truncate text-xs font-semibold text-slate-900">
                         {email.sender.name}
                       </p>
                       <p className="truncate text-[10px] text-slate-500">
@@ -1015,16 +1015,16 @@ function InboxView({
                       </p>
                     </div>
                     <div className="flex shrink-0 flex-col items-end gap-1">
-                      <span className="text-[10px] text-slate-600">{email.time}</span>
+                      <span className="text-[10px] text-slate-500">{email.time}</span>
                       {email.status === "New" && (
-                        <span className="h-1.5 w-1.5 rounded-full bg-blue-400" />
+                        <span className="h-1.5 w-1.5 rounded-full bg-blue-500" />
                       )}
                     </div>
                   </div>
-                  <p className="mt-2 truncate text-[11px] text-slate-300">
+                  <p className="mt-2 truncate text-[11px] text-slate-700">
                     {email.subject}
                   </p>
-                  <p className="mt-0.5 truncate text-[10px] text-slate-600">
+                  <p className="mt-0.5 truncate text-[10px] text-slate-500">
                     {email.snippet}
                   </p>
                   <div className="mt-2 flex flex-wrap items-center gap-1.5">
@@ -1039,48 +1039,48 @@ function InboxView({
 
         {/* Detail pane */}
         <div className="min-w-0 space-y-4">
-          <section className="rounded-2xl border border-white/[0.07] bg-white/[0.025] p-4 sm:p-5">
+          <section className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div className="min-w-0">
-                <p className="truncate text-base font-semibold text-white sm:text-lg">
+                <p className="truncate text-base font-semibold text-slate-900 sm:text-lg">
                   {selected.subject}
                 </p>
                 <p className="mt-1 truncate text-xs text-slate-500">
                   {selected.sender.name} · {selected.sender.email} · to me
                 </p>
-                <p className="mt-0.5 text-[10px] text-slate-600">
+                <p className="mt-0.5 text-[10px] text-slate-500">
                   Received {selected.received}
                 </p>
               </div>
-              <span className="rounded-md border border-white/10 bg-white/[0.04] px-2 py-1 text-[10px] text-slate-400">
+              <span className="rounded-md border border-slate-200 bg-slate-100 px-2 py-1 text-[10px] text-slate-600">
                 {selected.ref}
               </span>
             </div>
 
             <div className="mt-4 flex flex-wrap gap-1.5">
-              <span className="inline-flex items-center gap-1 rounded-md border border-blue-500/25 bg-blue-500/10 px-2 py-0.5 text-[10px] font-medium text-blue-300">
+              <span className="inline-flex items-center gap-1 rounded-md border border-blue-200 bg-blue-50 px-2 py-0.5 text-[10px] font-medium text-blue-700">
                 <MessageCircle className="h-3 w-3" />
                 {selected.category}
               </span>
               <PriorityBadge priority={selected.priority} />
-              <span className="inline-flex items-center gap-1 rounded-md border border-emerald-500/25 bg-emerald-500/10 px-2 py-0.5 text-[10px] font-medium text-emerald-300">
+              <span className="inline-flex items-center gap-1 rounded-md border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[10px] font-medium text-emerald-700">
                 <Bot className="h-3 w-3" />
                 AI processed
               </span>
               <StatusBadge status={selected.status} />
             </div>
 
-            <div className="mt-4 whitespace-pre-line rounded-xl border border-white/[0.06] bg-black/20 p-3.5 text-xs leading-6 text-slate-400">
+            <div className="mt-4 whitespace-pre-line rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-xs leading-6 text-slate-600">
               {selected.body}
             </div>
 
             <div className="mt-4 grid gap-3 sm:grid-cols-2">
-              <div className="rounded-xl border border-white/[0.06] bg-white/[0.02] p-3">
+              <div className="rounded-xl border border-slate-200 bg-slate-50 p-3">
                 <p className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-slate-500">
-                  <Sparkles className="h-3.5 w-3.5 text-blue-400" />
+                  <Sparkles className="h-3.5 w-3.5 text-blue-600" />
                   Classification
                 </p>
-                <p className="mt-2 text-sm font-semibold text-white">
+                <p className="mt-2 text-sm font-semibold text-slate-900">
                   {selected.category}
                 </p>
                 <div className="mt-2">
@@ -1090,12 +1090,12 @@ function InboxView({
                   {selected.confidence}% confidence
                 </p>
               </div>
-              <div className="rounded-xl border border-white/[0.06] bg-white/[0.02] p-3">
+              <div className="rounded-xl border border-slate-200 bg-slate-50 p-3">
                 <p className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-slate-500">
-                  <Zap className="h-3.5 w-3.5 text-amber-400" />
+                  <Zap className="h-3.5 w-3.5 text-amber-600" />
                   Priority score
                 </p>
-                <p className="mt-2 text-sm font-semibold text-white">
+                <p className="mt-2 text-sm font-semibold text-slate-900">
                   {selected.score.toFixed(1)} / 10
                 </p>
                 <div className="mt-2">
@@ -1114,24 +1114,24 @@ function InboxView({
             title="AI summary"
             icon={Sparkles}
             action={
-              <span className="text-[10px] text-slate-600">
+              <span className="text-[10px] text-slate-500">
                 {selected.summary.length} key points
               </span>
             }
           >
             <ul className="space-y-2.5 p-4">
               {selected.summary.map((point) => (
-                <li key={point} className="flex gap-2.5 text-xs leading-5 text-slate-300">
-                  <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-blue-400" />
+                <li key={point} className="flex gap-2.5 text-xs leading-5 text-slate-700">
+                  <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-blue-600" />
                   {point}
                 </li>
               ))}
             </ul>
-            <div className="flex flex-wrap gap-1.5 border-t border-white/[0.06] px-4 py-3">
+            <div className="flex flex-wrap gap-1.5 border-t border-slate-200 px-4 py-3">
               {selected.tags.map((tag) => (
                 <span
                   key={tag}
-                  className="rounded border border-white/10 bg-white/[0.03] px-2 py-0.5 text-[10px] text-slate-400"
+                  className="rounded border border-slate-200 bg-slate-50 px-2 py-0.5 text-[10px] text-slate-600"
                 >
                   {tag}
                 </span>
@@ -1143,21 +1143,21 @@ function InboxView({
             title="AI-generated response"
             icon={Bot}
             action={
-              <span className="rounded border border-white/10 bg-white/5 px-1.5 py-0.5 text-[10px] text-slate-400">
+              <span className="rounded border border-slate-200 bg-slate-100 px-1.5 py-0.5 text-[10px] text-slate-600">
                 Draft · editable
               </span>
             }
           >
-            <div className="bg-gradient-to-b from-blue-500/[0.06] to-transparent p-4">
+            <div className="bg-gradient-to-b from-blue-50 to-transparent p-4">
               <textarea
                 value={selectedDraft}
                 onChange={(event) => onDraftChange(event.target.value)}
                 rows={5}
                 aria-label="Edit AI reply"
-                className="w-full resize-y rounded-lg border border-white/[0.08] bg-black/25 p-3 text-xs leading-6 text-slate-200 outline-none transition placeholder:text-slate-600 focus:border-blue-500/40"
+                className="w-full resize-y rounded-lg border border-slate-200 bg-slate-50 p-3 text-xs leading-6 text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-blue-400"
               />
               <div className="mt-2 flex flex-wrap items-center gap-1.5">
-                <span className="mr-1 text-[10px] text-slate-600">Tone</span>
+                <span className="mr-1 text-[10px] text-slate-500">Tone</span>
                 {replyTones.map((tone, index) => (
                   <button
                     key={tone}
@@ -1165,14 +1165,14 @@ function InboxView({
                     onClick={() => onTone(index, tone)}
                     className={`rounded-md px-2 py-1 text-[10px] transition ${
                       draftIndex === index
-                        ? "bg-violet-500/15 text-violet-300 ring-1 ring-inset ring-violet-500/25"
-                        : "text-slate-500 hover:bg-white/5 hover:text-slate-300"
+                        ? "bg-violet-100 text-violet-700 ring-1 ring-inset ring-violet-200"
+                        : "text-slate-500 hover:bg-slate-100 hover:text-slate-700"
                     }`}
                   >
                     {tone}
                   </button>
                 ))}
-                <span className="ml-auto text-[10px] text-slate-600">
+                <span className="ml-auto text-[10px] text-slate-500">
                   {variants.length} variant{variants.length === 1 ? "" : "s"}
                 </span>
               </div>
@@ -1180,7 +1180,7 @@ function InboxView({
                 <button
                   type="button"
                   onClick={() => onApprove(selected.id)}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-blue-600 to-violet-600 px-3 py-2 text-xs font-semibold text-white shadow-lg shadow-blue-900/30 transition hover:opacity-90"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-blue-600 to-violet-600 px-3 py-2 text-xs font-semibold text-white shadow-lg shadow-blue-200/50 transition hover:opacity-90"
                 >
                   <Send className="h-3.5 w-3.5" />
                   Approve & send
@@ -1188,14 +1188,14 @@ function InboxView({
                 <button
                   type="button"
                   onClick={() => onRegenerate(selected.id)}
-                  className="rounded-lg border border-white/10 px-3 py-2 text-xs text-slate-300 transition hover:bg-white/5"
+                  className="rounded-lg border border-slate-200 px-3 py-2 text-xs text-slate-700 transition hover:bg-slate-100"
                 >
                   Regenerate
                 </button>
                 <button
                   type="button"
                   onClick={onCopy}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 px-3 py-2 text-xs text-slate-300 transition hover:bg-white/5"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-2 text-xs text-slate-700 transition hover:bg-slate-100"
                 >
                   <Copy className="h-3.5 w-3.5" />
                   Copy
@@ -1208,7 +1208,7 @@ function InboxView({
             title="Processing pipeline"
             icon={ActivityIcon}
             action={
-              <span className="flex items-center gap-1 text-[10px] text-emerald-400">
+              <span className="flex items-center gap-1 text-[10px] text-emerald-600">
                 <CheckCircle2 className="h-3 w-3" />
                 {selected.steps.filter((step) => step.state === "done").length} of{" "}
                 {selected.steps.length} complete
@@ -1224,17 +1224,17 @@ function InboxView({
                         step.state === "done"
                           ? "bg-gradient-to-br from-blue-500 to-violet-500 text-white"
                           : step.state === "active"
-                            ? "border border-amber-400/40 bg-amber-400/10 text-amber-300"
-                            : "border border-white/10 bg-white/5 text-slate-600"
+                            ? "border border-amber-300 bg-amber-50 text-amber-700"
+                            : "border border-slate-200 bg-slate-100 text-slate-500"
                       }`}
                     >
                       {step.state === "done" ? <Check className="h-2.5 w-2.5" /> : index + 1}
                     </span>
-                    <span className="truncate text-[11px] font-medium text-slate-300">
+                    <span className="truncate text-[11px] font-medium text-slate-700">
                       {step.label}
                     </span>
                   </div>
-                  <p className="mt-1 truncate pl-[22px] text-[10px] text-slate-600">
+                  <p className="mt-1 truncate pl-[22px] text-[10px] text-slate-500">
                     {step.detail}
                   </p>
                 </div>
