@@ -10,23 +10,25 @@ const highlights = [
 
 export function Hero() {
   return (
-    <section className="relative overflow-hidden">
-      {/* Ambient background */}
-      <div className="pointer-events-none absolute inset-0 -z-10">
-        <div className="eb-grid absolute inset-0" />
-        <div className="absolute left-1/2 top-[-280px] h-[620px] w-[860px] -translate-x-1/2 rounded-full bg-blue-600/[0.16] blur-[130px]" />
-        <div className="absolute right-[-180px] top-[180px] h-[420px] w-[420px] rounded-full bg-sky-500/[0.10] blur-[120px]" />
-        <div className="absolute left-[-200px] top-[420px] h-[380px] w-[380px] rounded-full bg-white/[0.05] blur-[130px]" />
+    <section className="relative isolate overflow-hidden">
+      {/* Ambient background — aurora mesh, dotted field and light ring */}
+      <div className="eb-hero-bg pointer-events-none absolute inset-0" aria-hidden>
+        <div className="eb-aurora absolute" />
+        <div className="eb-hero-ring absolute" />
+        <div className="eb-grid absolute inset-0 opacity-60" />
+        <div className="eb-hero-dots absolute inset-0" />
+        <div className="eb-noise absolute inset-0" />
+        <div className="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-b from-transparent to-[#07080A]" />
       </div>
 
-      <div className="mx-auto w-full max-w-7xl px-5 pb-20 pt-14 sm:px-6 lg:px-8 lg:pb-28 lg:pt-24">
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-5 pb-20 pt-14 sm:px-6 lg:px-8 lg:pb-28 lg:pt-24">
         <div className="grid items-center gap-14 lg:grid-cols-[1.02fr_1fr] lg:gap-12 xl:gap-16">
           {/* ---------------------------------------------------------- */}
           {/* Copy                                                       */}
           {/* ---------------------------------------------------------- */}
           <div className="max-w-xl">
             <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.05] py-1.5 pl-2 pr-3.5 text-xs font-medium text-slate-200 backdrop-blur">
-              <span className="flex h-5 w-5 items-center justify-center rounded-full bg-gradient-to-br from-blue-500 to-sky-400">
+              <span className="flex h-5 w-5 items-center justify-center rounded-full bg-gradient-to-br from-blue-500 to-indigo-400">
                 <Sparkles className="h-3 w-3 text-white" />
               </span>
               AI-powered email automation
@@ -34,7 +36,7 @@ export function Hero() {
 
             <h1 className="mt-6 text-[2.6rem] font-bold leading-[1.05] tracking-tight text-white sm:text-6xl xl:text-[4.25rem]">
               Your inbox,{" "}
-              <span className="bg-gradient-to-r from-white via-white to-blue-300 bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-white via-sky-100 to-indigo-300 bg-clip-text text-transparent">
                 handled intelligently.
               </span>
             </h1>
