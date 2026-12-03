@@ -10,7 +10,7 @@ import { Footer } from "@/components/landing/footer";
 
 export default function Home() {
   return (
-    <main className="relative min-h-screen bg-[#07080A] text-white antialiased">
+    <main className="relative min-h-screen bg-[linear-gradient(180deg,#080D18_0%,#07080A_38%,#080A12_100%)] text-white antialiased">
       <Navbar />
       <Hero />
       <Features />
