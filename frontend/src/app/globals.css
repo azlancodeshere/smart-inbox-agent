@@ -229,6 +229,19 @@ html {
   opacity: 0.05;
   mix-blend-mode: screen;
 }
+
+@media (max-width: 640px) {
+  .eb-hero-ring {
+    width: 130vw;
+    right: -55%;
+    top: -8%;
+  }
+
+  .eb-aurora {
+    filter: blur(48px);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
