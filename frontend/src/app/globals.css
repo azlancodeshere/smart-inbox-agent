@@ -140,6 +140,17 @@ html {
   background: transparent;
 }
 
+/* ------------------------------------------------------------------ */
+/* Aurora hero background — layered mesh, dot field and light ring      */
+/* ------------------------------------------------------------------ */
+
+.eb-hero-bg {
+  background:
+    radial-gradient(85% 60% at 12% -8%, rgb(29 78 216 / 0.3), transparent 65%),
+    radial-gradient(65% 55% at 96% 12%, rgb(109 40 217 / 0.22), transparent 68%),
+    radial-gradient(70% 45% at 55% 110%, rgb(8 145 178 / 0.16), transparent 70%),
+    linear-gradient(180deg, #080d18 0%, #07080a 70%);
+}
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
