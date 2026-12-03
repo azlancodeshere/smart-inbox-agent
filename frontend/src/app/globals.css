@@ -183,6 +183,29 @@ html {
     transform: translate3d(4%, 3%, 0) rotate(7deg) scale(1.12);
   }
 }
+
+.eb-hero-ring {
+  top: -14%;
+  right: -12%;
+  width: min(70vw, 760px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 200deg,
+    transparent 0 58%,
+    rgb(56 189 248 / 0.28) 78%,
+    transparent 96%
+  );
+  -webkit-mask-image: radial-gradient(closest-side, transparent 96.5%, #000 97.5%);
+  mask-image: radial-gradient(closest-side, transparent 96.5%, #000 97.5%);
+  animation: eb-ring-spin 38s linear infinite;
+}
+
+@keyframes eb-ring-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
