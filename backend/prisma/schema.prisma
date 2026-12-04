@@ -15,17 +15,20 @@ datasource db {
 }
 
 model User {
-  id            String    @id @default(cuid())
-  name          String?
-  email         String?   @unique
-  emailVerified DateTime?
-  image         String?
-  password      String?
-  refreshToken  String?
-  accounts      Account[]
-  sessions      Session[]
-  createdAt     DateTime  @default(now())
-  updatedAt     DateTime  @updatedAt
+  id                    String                 @id @default(cuid())
+  name                  String?
+  email                 String?                @unique
+  emailVerified         DateTime?
+  image                 String?
+  password              String?
+  refreshToken          String?
+  accounts              Account[]
+  sessions              Session[]
+  emails                Email[]
+  automations           Automation[]
+  whatsappNotifications WhatsAppNotification[]
+  createdAt             DateTime               @default(now())
+  updatedAt             DateTime               @updatedAt
 }
 
 model Account {
@@ -60,4 +63,106 @@ model VerificationToken {
   expires    DateTime
 
   @@unique([identifier, token])
+}
+
+model Email {
+  id     String @id @default(cuid())
+  userId String
+
+  gmailId  String
+  threadId String?
+
+  senderEmail String
+  senderName  String?
+  recipient   String?
+  subject     String?
+  snippet     String?
+  bodyText    String? @db.Text
+  bodyHtml    String? @db.Text
+
+  receivedAt DateTime
+  isRead     Boolean  @default(false)
+  isStarred  Boolean  @default(false)
+  labels     String[] @default([])
+
+  user          User                   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  analysis      EmailAnalysis?
+  replies       EmailReply[]
+  notifications WhatsAppNotification[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([userId, gmailId])
+  @@index([userId, receivedAt])
+  @@index([userId, isRead])
+}
+
+model EmailAnalysis {
+  id      String @id @default(cuid())
+  emailId String @unique
+
+  category        String
+  priorityLevel   String
+  priorityScore   Float
+  confidence      Float?
+  summary         String  @db.Text
+  suggestedAction String?
+
+  analyzedAt DateTime @default(now())
+
+  email Email @relation(fields: [emailId], references: [id], onDelete: Cascade)
+}
+
+model EmailReply {
+  id      String @id @default(cuid())
+  emailId String
+
+  content String @db.Text
+  status  String @default("DRAFT")
+  tone    String @default("PROFESSIONAL")
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  email Email @relation(fields: [emailId], references: [id], onDelete: Cascade)
+
+  @@index([emailId])
+}
+
+model WhatsAppNotification {
+  id      String  @id @default(cuid())
+  userId  String
+  emailId String?
+
+  phoneNumber String
+  message     String @db.Text
+  status      String @default("PENDING")
+
+  sentAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  user  User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  email Email? @relation(fields: [emailId], references: [id], onDelete: SetNull)
+
+  @@index([userId, createdAt])
+}
+
+model Automation {
+  id     String @id @default(cuid())
+  userId String
+
+  name                 String  @default("Email Automation")
+  isEnabled            Boolean @default(true)
+  notifyHighPriority   Boolean @default(true)
+  notifyUrgent         Boolean @default(true)
+  priorityThreshold    Int     @default(7)
+  checkIntervalMinutes Int     @default(5)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
 }
