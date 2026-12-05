@@ -5,6 +5,7 @@ import cookieParser from "cookie-parser";
 import prisma from "./lib/prisma";
 import profileRouter from "./routes/profile";
 import authRouter from "./routes/auth";
+import emailRouter from "./routes/email";
 
 const app = express();
 const PORT = Number(process.env.PORT) || 4000;
@@ -19,6 +20,7 @@ app.get("/api/health", (_req, res) => {
 });
 
 app.use("/api/user", authRouter);
+app.use("/api/emails", emailRouter);
 app.use("/api", profileRouter);
 
 app.use((_req, res) => {

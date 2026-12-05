@@ -1,46 +1,76 @@
 import { Router } from "express";
 
 import prisma from "../lib/prisma";
-
+import { requireAuth } from "../middleware/auth";
 
 const router = Router();
 
-router.get("/getAllEmail", async (req, res) => {
-    try {
+const DEFAULT_LIMIT = 50;
+const MAX_LIMIT = 100;
 
-        const userId = req.user?.id;
-        if (!userId) {
-            return res.status(401).json({ error: "Authentication required" });
-        }
+function parseLimit(value: unknown): number {
+  const requested = Number(value);
+  if (!Number.isFinite(requested) || requested <= 0) {
+    return DEFAULT_LIMIT;
+  }
+  return Math.min(Math.floor(requested), MAX_LIMIT);
+}
 
-        const emails = await prisma.email.findMany({
-            where: {
-                userId: userId, // fetch emails in database who is looged in user
-            },
-            include: {
-                analysis: true,
-                replies: true,
-            },
-            orderBy: {
-                receivedAt: "desc",
-            },
-        });
-        return res.json({ emails });
-
-
-
-
+// GET /api/emails/getAllEmail?limit=50
+router.get("/getAllEmail", requireAuth, async (req, res) => {
+  try {
+    const userId = req.user?.id;
+    if (!userId) {
+      return res.status(401).json({ error: "Authentication required" });
     }
 
-    catch (err) {
-        console.error(err);
-        return res.status(500).json({ error: "Server error" });
+    const emails = await prisma.email.findMany({
+      where: { userId },
+      include: {
+        analysis: true,
+        replies: true,
+        notifications: true,
+      },
+      orderBy: { receivedAt: "desc" },
+      take: parseLimit(req.query.limit),
+    });
 
+    return res.json({ emails });
+  } catch (err) {
+    console.error(err);
+    return res.status(500).json({ error: "Server error" });
+  }
+});
+
+// GET /api/emails/getEmailById/:id
+router.get("/getEmailById/:id", requireAuth, async (req, res) => {
+  try {
+    const userId = req.user?.id;
+    if (!userId) {
+      return res.status(401).json({ error: "Authentication required" });
     }
 
+    const email = await prisma.email.findFirst({
+      where: {
+        id: req.params.id,
+        userId,
+      },
+      include: {
+        analysis: true,
+        replies: true,
+        notifications: true,
+      },
+    });
 
-})
+    if (!email) {
+      return res.status(404).json({ error: "Email not found" });
+    }
 
+    return res.json({ success: true, email });
+  } catch (err) {
+    console.error(err);
+    return res.status(500).json({ error: "Server error" });
+  }
+});
 
 export default router;
-
