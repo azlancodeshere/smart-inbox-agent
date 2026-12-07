@@ -87,8 +87,7 @@ router.get("/syncGmailEmails", requireAuth, (_req, res) => {
   return res.status(501).json({ error: "Gmail sync is not implemented yet" });
 });
 
-
-
+// PATCH /api/emails/mark/:id/read
 router.patch("/mark/:id/read", requireAuth, async (req, res) => {
   try {
     const userId = req.user?.id;
