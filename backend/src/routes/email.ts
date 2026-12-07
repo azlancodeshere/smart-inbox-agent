@@ -102,28 +102,28 @@ router.patch("/mark/:id/read", requireAuth, async (req, res) => {
 
     const emailId = req.params.id;
 
-    // Check whether this email belongs to the logged-in user
-    const email = await prisma.email.findFirst({
+    // Scope the write to this user so another user's email can never be changed
+    const result = await prisma.email.updateMany({
       where: {
         id: emailId,
         userId,
       },
+      data: {
+        isRead: true,
+      },
     });
 
-    if (!email) {
+    if (result.count === 0) {
       return res.status(404).json({
         success: false,
         error: "Email not found",
       });
     }
 
-    // Update email read status
-    const updatedEmail = await prisma.email.update({
+    const updatedEmail = await prisma.email.findFirst({
       where: {
         id: emailId,
-      },
-      data: {
-        isRead: true,
+        userId,
       },
     });
 
