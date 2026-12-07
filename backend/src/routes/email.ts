@@ -87,4 +87,59 @@ router.get("/syncGmailEmails", requireAuth, (_req, res) => {
   return res.status(501).json({ error: "Gmail sync is not implemented yet" });
 });
 
+
+
+router.patch("/mark/:id/read", requireAuth, async (req, res) => {
+  try {
+    const userId = req.user?.id;
+
+    if (!userId) {
+      return res.status(401).json({
+        success: false,
+        error: "Authentication required",
+      });
+    }
+
+    const emailId = req.params.id;
+
+    // Check whether this email belongs to the logged-in user
+    const email = await prisma.email.findFirst({
+      where: {
+        id: emailId,
+        userId,
+      },
+    });
+
+    if (!email) {
+      return res.status(404).json({
+        success: false,
+        error: "Email not found",
+      });
+    }
+
+    // Update email read status
+    const updatedEmail = await prisma.email.update({
+      where: {
+        id: emailId,
+      },
+      data: {
+        isRead: true,
+      },
+    });
+
+    return res.status(200).json({
+      success: true,
+      message: "Email marked as read successfully",
+      email: updatedEmail,
+    });
+  } catch (err) {
+    console.error("Mark email as read error:", err);
+
+    return res.status(500).json({
+      success: false,
+      error: "Failed to mark email as read",
+    });
+  }
+});
+
 export default router;
