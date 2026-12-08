@@ -141,7 +141,6 @@ router.patch("/mark/:id/read", requireAuth, async (req, res) => {
   }
 });
 
-
 // DELETE /api/emails/:id
 // Delete a single email
 router.delete("/:id", requireAuth, async (req, res) => {
@@ -157,27 +156,20 @@ router.delete("/:id", requireAuth, async (req, res) => {
 
     const emailId = req.params.id;
 
-    // Check whether email belongs to logged-in user
-    const email = await prisma.email.findFirst({
+    // Scope the delete to this user so another user's email can never be removed
+    const result = await prisma.email.deleteMany({
       where: {
         id: emailId,
         userId,
       },
     });
 
-    if (!email) {
+    if (result.count === 0) {
       return res.status(404).json({
         success: false,
         error: "Email not found",
       });
     }
-
-    // Delete email from database
-    await prisma.email.delete({
-      where: {
-        id: emailId,
-      },
-    });
 
     return res.status(200).json({
       success: true,
@@ -192,6 +184,5 @@ router.delete("/:id", requireAuth, async (req, res) => {
     });
   }
 });
-
 
 export default router;
