@@ -220,13 +220,28 @@ router.patch("/star/:id", requireAuth, async (req, res) => {
       });
     }
 
-    // Toggle star status
-    const updatedEmail = await prisma.email.update({
+    // Toggle star status, scoped to the owner
+    const result = await prisma.email.updateMany({
       where: {
         id: emailId,
+        userId,
       },
       data: {
         isStarred: !email.isStarred,
+      },
+    });
+
+    if (result.count === 0) {
+      return res.status(404).json({
+        success: false,
+        error: "Email not found",
+      });
+    }
+
+    const updatedEmail = await prisma.email.findFirstOrThrow({
+      where: {
+        id: emailId,
+        userId,
       },
     });
 
