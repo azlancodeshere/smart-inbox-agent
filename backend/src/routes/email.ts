@@ -185,4 +185,66 @@ router.delete("/:id", requireAuth, async (req, res) => {
   }
 });
 
+
+// PATCH /api/emails/star/:id
+// Toggle email star status
+router.patch("/star/:id", requireAuth, async (req, res) => {
+  try {
+    const userId = req.user?.id;
+
+    if (!userId) {
+      return res.status(401).json({
+        success: false,
+        error: "Authentication required",
+      });
+    }
+
+    const emailId = req.params.id;
+
+    // Find email belonging to logged-in user
+    const email = await prisma.email.findFirst({
+      where: {
+        id: emailId,
+        userId,
+      },
+      select: {
+        id: true,
+        isStarred: true,
+      },
+    });
+
+    if (!email) {
+      return res.status(404).json({
+        success: false,
+        error: "Email not found",
+      });
+    }
+
+    // Toggle star status
+    const updatedEmail = await prisma.email.update({
+      where: {
+        id: emailId,
+      },
+      data: {
+        isStarred: !email.isStarred,
+      },
+    });
+
+    return res.status(200).json({
+      success: true,
+      message: updatedEmail.isStarred
+        ? "Email starred successfully"
+        : "Email unstarred successfully",
+      email: updatedEmail,
+    });
+  } catch (err) {
+    console.error("Toggle email star error:", err);
+
+    return res.status(500).json({
+      success: false,
+      error: "Failed to update email star status",
+    });
+  }
+});
+
 export default router;
