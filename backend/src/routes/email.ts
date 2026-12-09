@@ -185,7 +185,6 @@ router.delete("/:id", requireAuth, async (req, res) => {
   }
 });
 
-
 // PATCH /api/emails/star/:id
 // Toggle email star status
 router.patch("/star/:id", requireAuth, async (req, res) => {
