@@ -201,49 +201,22 @@ router.patch("/star/:id", requireAuth, async (req, res) => {
 
     const emailId = req.params.id;
 
-    // Find email belonging to logged-in user
-    const email = await prisma.email.findFirst({
-      where: {
-        id: emailId,
-        userId,
-      },
-      select: {
-        id: true,
-        isStarred: true,
-      },
-    });
+    // Flip the flag atomically in one statement, scoped to the owner.
+    // @updatedAt is Prisma-side only, so update that column explicitly here.
+    const updated = await prisma.$queryRaw<Array<Record<string, unknown>>>`
+      UPDATE "Email"
+      SET "isStarred" = NOT "isStarred", "updatedAt" = NOW()
+      WHERE "id" = ${emailId} AND "userId" = ${userId}
+      RETURNING *
+    `;
 
-    if (!email) {
+    const updatedEmail = updated[0];
+    if (!updatedEmail) {
       return res.status(404).json({
         success: false,
         error: "Email not found",
       });
     }
-
-    // Toggle star status, scoped to the owner
-    const result = await prisma.email.updateMany({
-      where: {
-        id: emailId,
-        userId,
-      },
-      data: {
-        isStarred: !email.isStarred,
-      },
-    });
-
-    if (result.count === 0) {
-      return res.status(404).json({
-        success: false,
-        error: "Email not found",
-      });
-    }
-
-    const updatedEmail = await prisma.email.findFirstOrThrow({
-      where: {
-        id: emailId,
-        userId,
-      },
-    });
 
     return res.status(200).json({
       success: true,
