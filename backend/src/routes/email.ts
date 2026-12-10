@@ -234,4 +234,98 @@ router.patch("/star/:id", requireAuth, async (req, res) => {
   }
 });
 
+
+
+// GET /api/emails/search?q=meeting
+// Search emails by sender, subject, snippet or body
+router.get("/search", requireAuth, async (req, res) => {
+  try {
+    const userId = req.user?.id;
+
+    if (!userId) {
+      return res.status(401).json({
+        success: false,
+        error: "Authentication required",
+      });
+    }
+
+    const query =
+      typeof req.query.q === "string" ? req.query.q.trim() : "";
+
+    if (!query) {
+      return res.status(400).json({
+        success: false,
+        error: "Search query is required",
+      });
+    }
+
+    if (query.length > 100) {
+      return res.status(400).json({
+        success: false,
+        error: "Search query must not exceed 100 characters",
+      });
+    }
+
+    const emails = await prisma.email.findMany({
+      where: {
+        userId,
+        OR: [
+          {
+            senderEmail: {
+              contains: query,
+              mode: "insensitive",
+            },
+          },
+          {
+            senderName: {
+              contains: query,
+              mode: "insensitive",
+            },
+          },
+          {
+            subject: {
+              contains: query,
+              mode: "insensitive",
+            },
+          },
+          {
+            snippet: {
+              contains: query,
+              mode: "insensitive",
+            },
+          },
+          {
+            bodyText: {
+              contains: query,
+              mode: "insensitive",
+            },
+          },
+        ],
+      },
+      include: {
+        analysis: true,
+        replies: true,
+      },
+      orderBy: {
+        receivedAt: "desc",
+      },
+      take: 50,
+    });
+
+    return res.status(200).json({
+      success: true,
+      count: emails.length,
+      emails,
+    });
+  } catch (err) {
+    console.error("Search emails error:", err);
+
+    return res.status(500).json({
+      success: false,
+      error: "Failed to search emails",
+    });
+  }
+});
+
+
 export default router;
