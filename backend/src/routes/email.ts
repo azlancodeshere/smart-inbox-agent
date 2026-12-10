@@ -310,7 +310,7 @@ router.get("/search", requireAuth, async (req, res) => {
       orderBy: {
         receivedAt: "desc",
       },
-      take: 50,
+      take: parseLimit(req.query.limit),
     });
 
     return res.status(200).json({
