@@ -305,6 +305,7 @@ router.get("/search", requireAuth, async (req, res) => {
       include: {
         analysis: true,
         replies: true,
+        notifications: true,
       },
       orderBy: {
         receivedAt: "desc",
