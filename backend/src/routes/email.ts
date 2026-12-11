@@ -218,8 +218,6 @@ router.patch("/star/:id", requireAuth, async (req, res) => {
   }
 });
 
-// GET /api/emails/search?q=meeting
-// Search emails by sender, subject, snippet or body
 router.get("/search", requireAuth, async (req, res) => {
   try {
     const userId = req.user?.id;
