@@ -71,11 +71,6 @@ router.get("/getEmailById/:id", requireAuth, async (req, res) => {
   }
 });
 
-// GET /api/emails/syncGmailEmails
-// TODO: implement the sync: load the user's Google account tokens (with the
-// gmail.readonly scope), fetch messages from the Gmail API and upsert them
-// into the Email table. Until then, report the endpoint as unavailable
-// rather than crashing on an undefined function.
 router.get("/syncGmailEmails", requireAuth, (_req, res) => {
   const userId = _req.user?.id;
   if (!userId) {
