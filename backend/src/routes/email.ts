@@ -132,8 +132,6 @@ router.patch("/mark/:id/read", requireAuth, async (req, res) => {
   }
 });
 
-// DELETE /api/emails/:id
-// Delete a single email
 router.delete("/:id", requireAuth, async (req, res) => {
   try {
     const userId = req.user?.id;
@@ -147,7 +145,6 @@ router.delete("/:id", requireAuth, async (req, res) => {
 
     const emailId = req.params.id;
 
-    // Scope the delete to this user so another user's email can never be removed
     const result = await prisma.email.deleteMany({
       where: {
         id: emailId,
