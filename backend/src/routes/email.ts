@@ -173,8 +173,6 @@ router.delete("/:id", requireAuth, async (req, res) => {
   }
 });
 
-// PATCH /api/emails/star/:id
-// Toggle email star status
 router.patch("/star/:id", requireAuth, async (req, res) => {
   try {
     const userId = req.user?.id;
@@ -188,8 +186,6 @@ router.patch("/star/:id", requireAuth, async (req, res) => {
 
     const emailId = req.params.id;
 
-    // Flip the flag atomically in one statement, scoped to the owner.
-    // @updatedAt is Prisma-side only, so update that column explicitly here.
     const updated = await prisma.$queryRaw<Array<Record<string, unknown>>>`
       UPDATE "Email"
       SET "isStarred" = NOT "isStarred", "updatedAt" = NOW()
