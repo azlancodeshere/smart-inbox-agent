@@ -16,7 +16,6 @@ function parseLimit(value: unknown): number {
   return Math.min(Math.floor(requested), MAX_LIMIT);
 }
 
-// GET /api/emails/getAllEmail?limit=50
 router.get("/getAllEmail", requireAuth, async (req, res) => {
   try {
     const userId = req.user?.id;
