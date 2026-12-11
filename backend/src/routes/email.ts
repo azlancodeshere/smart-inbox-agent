@@ -41,7 +41,6 @@ router.get("/getAllEmail", requireAuth, async (req, res) => {
   }
 });
 
-// GET /api/emails/getEmailById/:id
 router.get("/getEmailById/:id", requireAuth, async (req, res) => {
   try {
     const userId = req.user?.id;
