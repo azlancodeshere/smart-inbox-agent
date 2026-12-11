@@ -80,7 +80,6 @@ router.get("/syncGmailEmails", requireAuth, (_req, res) => {
   return res.status(501).json({ error: "Gmail sync is not implemented yet" });
 });
 
-// PATCH /api/emails/mark/:id/read
 router.patch("/mark/:id/read", requireAuth, async (req, res) => {
   try {
     const userId = req.user?.id;
@@ -94,7 +93,6 @@ router.patch("/mark/:id/read", requireAuth, async (req, res) => {
 
     const emailId = req.params.id;
 
-    // Scope the write to this user so another user's email can never be changed
     const result = await prisma.email.updateMany({
       where: {
         id: emailId,
