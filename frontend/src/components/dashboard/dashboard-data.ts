@@ -1,4 +1,3 @@
-
 export type Priority = "high" | "medium" | "low";
 export type MailStatus = "New" | "Reviewed" | "Replied" | "Forwarded";
 export type StepState = "done" | "active" | "pending";
