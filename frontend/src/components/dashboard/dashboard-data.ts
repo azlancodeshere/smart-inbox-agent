@@ -1,10 +1,3 @@
-/**
- * Demo data for the dashboard.
- *
- * This is intentionally local to the frontend: the API does not expose email
- * endpoints yet. The shapes below mirror what a real `GET /api/emails`
- * response would look like, so swapping this out for a fetch later is easy.
- */
 
 export type Priority = "high" | "medium" | "low";
 export type MailStatus = "New" | "Reviewed" | "Replied" | "Forwarded";
