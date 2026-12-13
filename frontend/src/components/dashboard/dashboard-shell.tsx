@@ -315,9 +315,6 @@ export function DashboardShell({ user }: { user: DashboardUser }) {
         <div className="absolute -right-40 top-1/3 h-[420px] w-[420px] rounded-full bg-violet-200/40 blur-[160px]" />
       </div>
 
-      {/* -------------------------------------------------------------- */}
-      {/* Sidebar                                                         */}
-      {/* -------------------------------------------------------------- */}
       <aside className="sticky top-0 hidden h-screen w-60 shrink-0 flex-col border-r border-slate-200 bg-white/90 px-3 py-5 backdrop-blur-xl lg:flex">
         <div className="px-2">
           <SidebarLogo />
@@ -393,9 +390,6 @@ export function DashboardShell({ user }: { user: DashboardUser }) {
         </div>
       </aside>
 
-      {/* -------------------------------------------------------------- */}
-      {/* Mobile drawer                                                   */}
-      {/* -------------------------------------------------------------- */}
       {mobileNav && (
         <div className="fixed inset-0 z-50 lg:hidden">
           <button
@@ -449,9 +443,6 @@ export function DashboardShell({ user }: { user: DashboardUser }) {
         </div>
       )}
 
-      {/* -------------------------------------------------------------- */}
-      {/* Main column                                                     */}
-      {/* -------------------------------------------------------------- */}
       <div className="relative z-10 flex min-w-0 flex-1 flex-col">
         <header className="sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-slate-200 bg-white/85 px-4 backdrop-blur-xl sm:px-6">
           <button
@@ -689,10 +680,6 @@ export function DashboardShell({ user }: { user: DashboardUser }) {
   );
 }
 
-/* -------------------------------------------------------------------- */
-/* Shared pieces                                                         */
-/* -------------------------------------------------------------------- */
-
 function SidebarLogo() {
   return (
     <Link href="/" className="inline-flex items-center gap-2.5" aria-label="EmailBot home">
@@ -716,9 +703,6 @@ function Avatar({
   const dimensions = size === "xs" ? "h-7 w-7 text-[10px]" : "h-9 w-9 text-xs";
   if (user.image) {
     return (
-      // Avatar URLs come from OAuth providers, so an optimized loader would
-      // require remotePatterns for every possible host.
-      /* eslint-disable-next-line @next/next/no-img-element */
       <img
         src={user.image}
         alt={user.name ?? "avatar"}
@@ -839,10 +823,6 @@ function Toggle({
   );
 }
 
-/* -------------------------------------------------------------------- */
-/* Inbox view                                                            */
-/* -------------------------------------------------------------------- */
-
 function InboxView({
   data,
   selected,
@@ -938,7 +918,6 @@ function InboxView({
       </div>
 
       <div className="grid gap-4 xl:grid-cols-[300px_minmax(0,1fr)_280px] 2xl:grid-cols-[340px_minmax(0,1fr)_300px]">
-        {/* Inbox list */}
         <Panel
           title="Inbox"
           icon={Inbox}
@@ -1037,7 +1016,6 @@ function InboxView({
           </div>
         </Panel>
 
-        {/* Detail pane */}
         <div className="min-w-0 space-y-4">
           <section className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5">
             <div className="flex flex-wrap items-start justify-between gap-3">
@@ -1243,7 +1221,6 @@ function InboxView({
           </Panel>
         </div>
 
-        {/* Right rail */}
         <div className="space-y-4">
           <Panel
             title="WhatsApp"
@@ -1355,10 +1332,6 @@ function InboxView({
   );
 }
 
-/* -------------------------------------------------------------------- */
-/* AI replies view                                                       */
-/* -------------------------------------------------------------------- */
-
 function RepliesView({
   data,
   drafts,
@@ -1440,10 +1413,6 @@ function RepliesView({
     </div>
   );
 }
-
-/* -------------------------------------------------------------------- */
-/* WhatsApp view                                                         */
-/* -------------------------------------------------------------------- */
 
 function WhatsAppView({
   data,
@@ -1564,10 +1533,6 @@ function WhatsAppView({
   );
 }
 
-/* -------------------------------------------------------------------- */
-/* Activity view                                                         */
-/* -------------------------------------------------------------------- */
-
 function ActivityView({ activity }: { activity: ActivityEvent[] }) {
   return (
     <div className="space-y-6">
@@ -1601,10 +1566,6 @@ function ActivityView({ activity }: { activity: ActivityEvent[] }) {
     </div>
   );
 }
-
-/* -------------------------------------------------------------------- */
-/* Settings view                                                         */
-/* -------------------------------------------------------------------- */
 
 function SettingsView({
   settings,
