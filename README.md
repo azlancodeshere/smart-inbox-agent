@@ -160,6 +160,12 @@ create OAuth apps and put the credentials in `frontend/.env`.
    GOOGLE_CLIENT_ID=....apps.googleusercontent.com
    GOOGLE_CLIENT_SECRET=...
    ```
+   Set the same two values in `backend/.env` as well — the Gmail sync endpoint
+   uses them to refresh the user's Google access token.
+
+> Google sign-in now requests the `gmail.readonly` scope with offline access so
+> the backend can sync mail. Users who connected Google before this change must
+> sign in again to grant the new permission.
 
 ### GitHub
 
