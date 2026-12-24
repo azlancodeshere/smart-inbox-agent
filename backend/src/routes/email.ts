@@ -2,6 +2,7 @@ import { Router } from "express";
 
 import prisma from "../lib/prisma";
 import { requireAuth } from "../middleware/auth";
+import { GmailSyncError, syncGmailEmailsForUser } from "../lib/gmail";
 
 const router = Router();
 
@@ -71,13 +72,22 @@ router.get("/getEmailById/:id", requireAuth, async (req, res) => {
   }
 });
 
-router.get("/syncGmailEmails", requireAuth, (_req, res) => {
-  const userId = _req.user?.id;
-  if (!userId) {
-    return res.status(401).json({ error: "Authentication required" });
-  }
+router.get("/syncGmailEmails", requireAuth, async (req, res) => {
+  try {
+    const userId = req.user?.id;
+    if (!userId) {
+      return res.status(401).json({ error: "Authentication required" });
+    }
 
-  return res.status(501).json({ error: "Gmail sync is not implemented yet" });
+    const result = await syncGmailEmailsForUser(userId);
+    return res.json({ success: true, ...result });
+  } catch (err) {
+    if (err instanceof GmailSyncError) {
+      return res.status(err.statusCode).json({ error: err.message });
+    }
+    console.error("Gmail sync error:", err);
+    return res.status(500).json({ error: "Server error" });
+  }
 });
 
 router.patch("/mark/:id/read", requireAuth, async (req, res) => {
