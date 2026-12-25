@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { signOut } from "next-auth/react";
 import {
@@ -13,29 +14,53 @@ import {
   Clock3,
   Copy,
   Inbox,
+  Loader2,
   LogOut,
   Mail,
   Menu,
   MessageCircle,
+  RefreshCw,
   Search,
   Send,
   Settings as SettingsIcon,
   ShieldCheck,
   Sparkles,
+  Star,
+  Trash2,
   X,
   Zap,
   type LucideIcon,
 } from "lucide-react";
-import {
-  emails as seedEmails,
-  initialActivity,
-  stats,
-  type ActivityEvent,
-  type Email,
-  type MailStatus,
-  type Priority,
-  type Tone,
+import type {
+  ActivityEvent,
+  DashboardSettings,
+  Email,
+  MailStatus,
+  Priority,
+  Tone,
 } from "./dashboard-data";
+import {
+  deleteEmail,
+  fetchActivities,
+  fetchEmails,
+  fetchSettings,
+  forwardToWhatsApp as forwardEmailToWhatsApp,
+  markEmailRead,
+  saveDraft,
+  searchEmails,
+  sendReply,
+  starEmail,
+  syncGmail,
+  updateSettings,
+} from "@/lib/email-api";
+
+interface StatItem {
+  label: string;
+  value: string;
+  meta: string;
+  icon: "mail" | "bot" | "zap" | "sparkles";
+  tone: "blue" | "violet" | "amber" | "sky";
+}
 
 type ViewKey = "inbox" | "replies" | "whatsapp" | "activity" | "settings";
 type FilterKey = "All" | "Unread" | "High priority" | "Replied";
@@ -123,32 +148,129 @@ const viewTitles: Record<ViewKey, { title: string; subtitle: string }> = {
 
 export function DashboardShell({ user }: { user: DashboardUser }) {
   const [view, setView] = useState<ViewKey>("inbox");
-  const [data, setData] = useState<Email[]>(seedEmails);
-  const [selectedId, setSelectedId] = useState(seedEmails[0].id);
-  const [drafts, setDrafts] = useState<Record<string, string>>(() =>
-    Object.fromEntries(seedEmails.map((email) => [email.id, email.draft])),
-  );
+  const [data, setData] = useState<Email[]>([]);
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [drafts, setDrafts] = useState<Record<string, string>>({});
+  const [draftReplyIds, setDraftReplyIds] = useState<Record<string, string | null>>({});
+  const [draftTones, setDraftTones] = useState<Record<string, string>>({});
   const [draftIndex, setDraftIndex] = useState<Record<string, number>>({});
   const [filter, setFilter] = useState<FilterKey>("All");
   const [query, setQuery] = useState("");
-  const [activity, setActivity] = useState<ActivityEvent[]>(initialActivity);
-  const [toast, setToast] = useState<string | null>(null);
-  const [mobileNav, setMobileNav] = useState(false);
-  const [notificationsOpen, setNotificationsOpen] = useState(false);
-  const [userMenuOpen, setUserMenuOpen] = useState(false);
-  const [settings, setSettings] = useState({
+  const [activity, setActivity] = useState<ActivityEvent[]>([]);
+  const [settings, setSettings] = useState<DashboardSettings>({
     autoForward: true,
     autoDraft: true,
     digest: false,
     highOnly: true,
-    phone: "+1 (415) 555-0132",
+    phone: "",
   });
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [syncing, setSyncing] = useState(false);
+  const [toast, setToast] = useState<string | null>(null);
+  const [mobileNav, setMobileNav] = useState(false);
+  const [notificationsOpen, setNotificationsOpen] = useState(false);
+  const [userMenuOpen, setUserMenuOpen] = useState(false);
+  const lastQuery = useRef("");
+  const lastSavedPhone = useRef<string | null>(null);
+
+  const showError = useCallback((err: unknown, fallback: string) => {
+    setToast(err instanceof Error ? err.message : fallback);
+  }, []);
+
+  const applyEmails = useCallback((emails: Email[]) => {
+    setData(emails);
+    setDrafts(Object.fromEntries(emails.map((email) => [email.id, email.draft])));
+    setDraftReplyIds(Object.fromEntries(emails.map((email) => [email.id, email.draftReplyId])));
+    setDraftTones(Object.fromEntries(emails.map((email) => [email.id, email.replyTone])));
+    setSelectedId((current) =>
+      current && emails.some((email) => email.id === current)
+        ? current
+        : (emails[0]?.id ?? null),
+    );
+  }, []);
+
+  const refreshData = useCallback(async () => {
+    const [emails, acts] = await Promise.all([fetchEmails(), fetchActivities()]);
+    applyEmails(emails);
+    setActivity(acts);
+  }, [applyEmails]);
+
+  const loadAll = useCallback(async () => {
+    try {
+      const [emails, savedSettings, acts] = await Promise.all([
+        fetchEmails(),
+        fetchSettings(),
+        fetchActivities(),
+      ]);
+      applyEmails(emails);
+      setSettings(savedSettings);
+      lastSavedPhone.current = savedSettings.phone;
+      setActivity(acts);
+      setLoadError(null);
+    } catch (err) {
+      setLoadError(err instanceof Error ? err.message : "Failed to load dashboard");
+    } finally {
+      setLoading(false);
+    }
+  }, [applyEmails]);
+
+  useEffect(() => {
+    let active = true;
+    Promise.all([fetchEmails(), fetchSettings(), fetchActivities()])
+      .then(([emails, savedSettings, acts]) => {
+        if (!active) return;
+        applyEmails(emails);
+        setSettings(savedSettings);
+        lastSavedPhone.current = savedSettings.phone;
+        setActivity(acts);
+        setLoadError(null);
+      })
+      .catch((err: unknown) => {
+        if (!active) return;
+        setLoadError(err instanceof Error ? err.message : "Failed to load dashboard");
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [applyEmails]);
 
   useEffect(() => {
     if (!toast) return;
     const timeout = window.setTimeout(() => setToast(null), 3200);
     return () => window.clearTimeout(timeout);
   }, [toast]);
+
+  useEffect(() => {
+    const q = query.trim();
+    if (q === lastQuery.current) return;
+    lastQuery.current = q;
+    const timeout = window.setTimeout(async () => {
+      try {
+        applyEmails(q ? await searchEmails(q) : await fetchEmails());
+      } catch (err) {
+        showError(err, "Failed to load emails");
+      }
+    }, 300);
+    return () => window.clearTimeout(timeout);
+  }, [query, applyEmails, showError]);
+
+  useEffect(() => {
+    const phone = settings.phone.trim();
+    if (lastSavedPhone.current === null || phone === lastSavedPhone.current) return;
+    const timeout = window.setTimeout(async () => {
+      try {
+        const saved = await updateSettings({ phone });
+        lastSavedPhone.current = saved.phone;
+      } catch (err) {
+        showError(err, "Failed to save WhatsApp number");
+      }
+    }, 600);
+    return () => window.clearTimeout(timeout);
+  }, [settings.phone, showError]);
 
   const displayed = data.filter((email) => {
     const matchesFilter =
@@ -169,9 +291,40 @@ export function DashboardShell({ user }: { user: DashboardUser }) {
   });
 
   const selected =
-    displayed.find((email) => email.id === selectedId) ?? displayed[0] ?? data[0];
-  const selectedDraft = drafts[selected.id] ?? selected.draft;
-  const variants = [selected.draft, ...selected.alternatives];
+    displayed.find((email) => email.id === selectedId) ?? displayed[0] ?? data[0] ?? null;
+  const selectedDraft = selected ? (drafts[selected.id] ?? selected.draft) : "";
+  const variants = selected ? [selectedDraft, ...selected.alternatives] : [];
+
+  const stats: StatItem[] = [
+    {
+      label: "Emails received",
+      value: String(data.length),
+      meta: "From your Gmail inbox",
+      icon: "mail",
+      tone: "blue",
+    },
+    {
+      label: "AI processed",
+      value: String(data.filter((email) => email.category !== "Uncategorized").length),
+      meta: "Classified & summarized",
+      icon: "bot",
+      tone: "violet",
+    },
+    {
+      label: "High priority",
+      value: String(data.filter((email) => email.priority === "high").length),
+      meta: "Needs attention",
+      icon: "zap",
+      tone: "amber",
+    },
+    {
+      label: "Replies drafted",
+      value: String(data.filter((email) => email.draft).length),
+      meta: "Ready to review",
+      icon: "sparkles",
+      tone: "sky",
+    },
+  ];
 
   const navItems: {
     key: ViewKey;
@@ -208,63 +361,84 @@ export function DashboardShell({ user }: { user: DashboardUser }) {
     setUserMenuOpen(false);
   }
 
-  function pushActivity(event: Omit<ActivityEvent, "id" | "time">) {
-    setActivity((current) =>
-      [
-        { ...event, id: `live-${Date.now()}`, time: "Just now" },
-        ...current,
-      ].slice(0, 14),
-    );
-  }
-
-  function selectEmail(id: string) {
+  async function selectEmail(id: string) {
     setSelectedId(id);
-    setData((current) =>
-      current.map((email) =>
-        email.id === id && email.status === "New"
-          ? { ...email, status: "Reviewed" }
-          : email,
-      ),
-    );
+    const email = data.find((item) => item.id === id);
+    if (email?.status === "New") {
+      setData((current) =>
+        current.map((item) =>
+          item.id === id ? { ...item, status: "Reviewed" } : item,
+        ),
+      );
+      try {
+        await markEmailRead(id);
+      } catch (err) {
+        showError(err, "Failed to mark email as read");
+        void refreshData().catch(() => {});
+      }
+    }
   }
 
-  function approveReply(id: string) {
-    const email = data.find((item) => item.id === id);
-    if (!email) return;
-    setData((current) =>
-      current.map((item) =>
-        item.id === id ? { ...item, status: "Replied" } : item,
-      ),
-    );
-    pushActivity({
-      icon: "send",
-      title: "Reply sent",
-      detail: `${email.sender.name} · ${drafts[id] ? "approved draft" : "AI draft"}`,
-      tone: "blue",
-    });
-    setToast(`Reply sent to ${email.sender.name}`);
+  async function persistDraft(id: string, content: string, tone?: string) {
+    const text = content.trim();
+    if (!text) return;
+    try {
+      const replyId = await saveDraft(
+        id,
+        text,
+        tone ?? draftTones[id] ?? "PROFESSIONAL",
+        draftReplyIds[id] ?? null,
+      );
+      setDraftReplyIds((current) => ({ ...current, [id]: replyId }));
+    } catch (err) {
+      showError(err, "Failed to save draft");
+    }
   }
 
-  function chooseVariant(id: string, index: number, label?: string) {
+  async function approveReply(id: string) {
+    const email = data.find((item) => item.id === id);
+    const content = (drafts[id] ?? email?.draft ?? "").trim();
+    if (!email || !content) {
+      setToast("Write a reply before sending");
+      return;
+    }
+    try {
+      await sendReply(
+        id,
+        content,
+        draftTones[id] ?? "PROFESSIONAL",
+        draftReplyIds[id] ?? null,
+      );
+      await refreshData();
+      setToast(`Reply sent to ${email.sender.name}`);
+    } catch (err) {
+      showError(err, "Failed to send reply");
+    }
+  }
+
+  async function chooseVariant(id: string, index: number, label?: string) {
     const email = data.find((item) => item.id === id);
     if (!email) return;
-    const options = [email.draft, ...email.alternatives];
+    const options = [drafts[id] ?? email.draft, ...email.alternatives];
     if (index >= options.length) {
       setToast(`No ${label?.toLowerCase() ?? "alternate"} variant available`);
       return;
     }
+    const nextTone = ["PROFESSIONAL", "FRIENDLY", "CONCISE"][index] ?? "PROFESSIONAL";
     setDraftIndex((current) => ({ ...current, [id]: index }));
     setDrafts((current) => ({ ...current, [id]: options[index] }));
+    setDraftTones((current) => ({ ...current, [id]: nextTone }));
+    await persistDraft(id, options[index], nextTone);
     if (label) setToast(`Tone set to ${label}`);
   }
 
-  function regenerate(id: string) {
+  async function regenerate(id: string) {
     const email = data.find((item) => item.id === id);
     if (!email) return;
-    const options = [email.draft, ...email.alternatives];
+    const options = [drafts[id] ?? email.draft, ...email.alternatives];
     const current = draftIndex[id] ?? 0;
     const next = (current + 1) % options.length;
-    chooseVariant(id, next);
+    await chooseVariant(id, next);
     setToast("Fresh reply generated");
   }
 
@@ -277,31 +451,64 @@ export function DashboardShell({ user }: { user: DashboardUser }) {
     }
   }
 
-  function forwardToWhatsApp(id: string) {
+  async function forwardToWhatsApp(id: string) {
     const email = data.find((item) => item.id === id);
     if (!email) return;
-    const time = new Date().toLocaleTimeString([], {
-      hour: "2-digit",
-      minute: "2-digit",
-    });
-    setData((current) =>
-      current.map((item) =>
-        item.id === id
-          ? {
-              ...item,
-              status: item.status === "Replied" ? "Replied" : "Forwarded",
-              whatsapp: { recipient: settings.phone, status: "Sent", time },
-            }
-          : item,
-      ),
-    );
-    pushActivity({
-      icon: "message",
-      title: "Summary forwarded",
-      detail: `${email.subject} → ${settings.phone}`,
-      tone: "violet",
-    });
-    setToast(`Summary sent to ${settings.phone}`);
+    try {
+      await forwardEmailToWhatsApp(id, settings.phone, email.summary.join("\n"));
+      await refreshData();
+      setToast(`Summary sent to ${settings.phone}`);
+    } catch (err) {
+      showError(err, "Failed to forward summary");
+    }
+  }
+
+  async function toggleStar(id: string) {
+    try {
+      const starred = await starEmail(id);
+      setData((current) =>
+        current.map((item) => (item.id === id ? { ...item, starred } : item)),
+      );
+    } catch (err) {
+      showError(err, "Failed to update star");
+    }
+  }
+
+  async function removeEmail(id: string) {
+    try {
+      await deleteEmail(id);
+      setData((current) => current.filter((item) => item.id !== id));
+      setSelectedId((current) => (current === id ? null : current));
+      setToast("Email deleted");
+    } catch (err) {
+      showError(err, "Failed to delete email");
+    }
+  }
+
+  async function handleSync() {
+    setSyncing(true);
+    try {
+      const result = await syncGmail();
+      await loadAll();
+      setToast(`Gmail synced · ${result.synced} email${result.synced === 1 ? "" : "s"}`);
+    } catch (err) {
+      showError(err, "Gmail sync failed");
+    } finally {
+      setSyncing(false);
+    }
+  }
+
+  async function onToggle(key: "autoForward" | "autoDraft" | "digest" | "highOnly") {
+    const next = { ...settings, [key]: !settings[key] };
+    setSettings(next);
+    try {
+      const saved = await updateSettings({ [key]: next[key] });
+      setSettings(saved);
+      lastSavedPhone.current = saved.phone;
+    } catch (err) {
+      setSettings(settings);
+      showError(err, "Failed to save settings");
+    }
   }
 
   return (
@@ -485,6 +692,20 @@ export function DashboardShell({ user }: { user: DashboardUser }) {
               )}
             </label>
 
+            <button
+              type="button"
+              onClick={() => void handleSync()}
+              disabled={syncing}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-2 text-[11px] font-medium text-slate-700 transition hover:bg-slate-100 disabled:opacity-60"
+            >
+              {syncing ? (
+                <Loader2 className="h-3.5 w-3.5 animate-spin" />
+              ) : (
+                <RefreshCw className="h-3.5 w-3.5" />
+              )}
+              <span className="hidden sm:inline">Sync Gmail</span>
+            </button>
+
             <span className="hidden items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[11px] font-medium text-emerald-600 sm:inline-flex">
               <span className="relative flex h-1.5 w-1.5">
                 <span className="eb-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500" />
@@ -604,68 +825,115 @@ export function DashboardShell({ user }: { user: DashboardUser }) {
         </header>
 
         <main className="mx-auto w-full max-w-[1680px] flex-1 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
-          {view === "inbox" && (
-            <InboxView
-              data={displayed}
-              selected={selected}
-              selectedDraft={selectedDraft}
-              draftIndex={draftIndex[selected.id] ?? 0}
-              variants={variants}
-              filter={filter}
-              onFilter={setFilter}
-              query={query}
-              onQuery={setQuery}
-              onSelect={selectEmail}
-              onApprove={approveReply}
-              onRegenerate={regenerate}
-              onTone={(index, label) => chooseVariant(selected.id, index, label)}
-              onDraftChange={(value) =>
-                setDrafts((current) => ({ ...current, [selected.id]: value }))
-              }
-              onCopy={copyDraft}
-              onForward={forwardToWhatsApp}
-              onOpenSettings={() => navigate("settings")}
-              onOpenActivity={() => navigate("activity")}
-              activity={activity}
-              settingsPhone={settings.phone}
-            />
-          )}
+          {loading ? (
+            <div className="flex min-h-[50vh] flex-col items-center justify-center gap-3 text-slate-500">
+              <Loader2 className="h-6 w-6 animate-spin text-blue-600" />
+              <p className="text-sm">Loading your inbox…</p>
+            </div>
+          ) : loadError ? (
+            <div className="mx-auto max-w-lg rounded-2xl border border-red-200 bg-white p-6 text-center">
+              <p className="text-sm font-semibold text-slate-900">Could not load your inbox</p>
+              <p className="mt-2 text-xs text-slate-500">{loadError}</p>
+              <button
+                type="button"
+                onClick={() => {
+                  setLoading(true);
+                  void loadAll();
+                }}
+                className="mt-4 rounded-lg bg-blue-600 px-4 py-2 text-xs font-semibold text-white hover:bg-blue-700"
+              >
+                Retry
+              </button>
+            </div>
+          ) : !selected ? (
+            <div className="mx-auto max-w-lg rounded-2xl border border-slate-200 bg-white p-8 text-center">
+              <Inbox className="mx-auto h-8 w-8 text-blue-600" />
+              <h1 className="mt-4 text-xl font-bold text-slate-900">Your inbox is empty</h1>
+              <p className="mt-2 text-sm text-slate-500">
+                Connect your Google account and sync Gmail to bring your emails in.
+              </p>
+              <button
+                type="button"
+                onClick={() => void handleSync()}
+                disabled={syncing}
+                className="mt-5 inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-blue-600 to-violet-600 px-4 py-2.5 text-xs font-semibold text-white disabled:opacity-60"
+              >
+                {syncing ? (
+                  <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                ) : (
+                  <RefreshCw className="h-3.5 w-3.5" />
+                )}
+                Sync Gmail
+              </button>
+            </div>
+          ) : (
+            <>
+              {view === "inbox" && (
+                <InboxView
+                  data={displayed}
+                  selected={selected}
+                  selectedDraft={selectedDraft}
+                  stats={stats}
+                  draftIndex={draftIndex[selected.id] ?? 0}
+                  variants={variants}
+                  filter={filter}
+                  onFilter={setFilter}
+                  query={query}
+                  onQuery={setQuery}
+                  onSelect={selectEmail}
+                  onApprove={approveReply}
+                  onRegenerate={regenerate}
+                  onTone={(index, label) => chooseVariant(selected.id, index, label)}
+                  onDraftChange={(value) =>
+                    setDrafts((current) => ({ ...current, [selected.id]: value }))
+                  }
+                  onDraftBlur={(value) => void persistDraft(selected.id, value)}
+                  onStar={toggleStar}
+                  onDelete={removeEmail}
+                  onCopy={copyDraft}
+                  onForward={forwardToWhatsApp}
+                  onOpenSettings={() => navigate("settings")}
+                  onOpenActivity={() => navigate("activity")}
+                  activity={activity}
+                  settingsPhone={settings.phone || "Not configured"}
+                />
+              )}
 
-          {view === "replies" && (
-            <RepliesView
-              data={data}
-              drafts={drafts}
-              onApprove={approveReply}
-              onRegenerate={regenerate}
-              onInspect={(id) => {
-                setFilter("All");
-                setQuery("");
-                setSelectedId(id);
-                setView("inbox");
-              }}
-            />
-          )}
+              {view === "replies" && (
+                <RepliesView
+                  data={data}
+                  drafts={drafts}
+                  onApprove={approveReply}
+                  onRegenerate={regenerate}
+                  onInspect={(id) => {
+                    setFilter("All");
+                    setQuery("");
+                    setSelectedId(id);
+                    setView("inbox");
+                  }}
+                />
+              )}
 
-          {view === "whatsapp" && (
-            <WhatsAppView
-              data={data}
-              phone={settings.phone}
-              onForward={forwardToWhatsApp}
-            />
-          )}
+              {view === "whatsapp" && (
+                <WhatsAppView
+                  data={data}
+                  phone={settings.phone || "Not configured"}
+                  onForward={forwardToWhatsApp}
+                />
+              )}
 
-          {view === "activity" && <ActivityView activity={activity} />}
+              {view === "activity" && <ActivityView activity={activity} />}
 
-          {view === "settings" && (
-            <SettingsView
-              settings={settings}
-              onToggle={(key) =>
-                setSettings((current) => ({ ...current, [key]: !current[key] }))
-              }
-              onPhone={(phone) =>
-                setSettings((current) => ({ ...current, phone }))
-              }
-            />
+              {view === "settings" && (
+                <SettingsView
+                  settings={settings}
+                  onToggle={(key) => void onToggle(key)}
+                  onPhone={(phone) =>
+                    setSettings((current) => ({ ...current, phone }))
+                  }
+                />
+              )}
+            </>
           )}
         </main>
       </div>
@@ -701,11 +969,15 @@ function Avatar({
   size?: "xs" | "sm";
 }) {
   const dimensions = size === "xs" ? "h-7 w-7 text-[10px]" : "h-9 w-9 text-xs";
+  const pixels = size === "xs" ? 28 : 36;
   if (user.image) {
     return (
-      <img
+      <Image
         src={user.image}
         alt={user.name ?? "avatar"}
+        width={pixels}
+        height={pixels}
+        unoptimized
         className={`${dimensions} shrink-0 rounded-full object-cover ring-1 ring-slate-200`}
       />
     );
@@ -827,6 +1099,7 @@ function InboxView({
   data,
   selected,
   selectedDraft,
+  stats,
   draftIndex,
   variants,
   filter,
@@ -838,6 +1111,9 @@ function InboxView({
   onRegenerate,
   onTone,
   onDraftChange,
+  onDraftBlur,
+  onStar,
+  onDelete,
   onCopy,
   onForward,
   onOpenSettings,
@@ -848,6 +1124,7 @@ function InboxView({
   data: Email[];
   selected: Email;
   selectedDraft: string;
+  stats: StatItem[];
   draftIndex: number;
   variants: string[];
   filter: FilterKey;
@@ -859,6 +1136,9 @@ function InboxView({
   onRegenerate: (id: string) => void;
   onTone: (index: number, label: string) => void;
   onDraftChange: (value: string) => void;
+  onDraftBlur: (value: string) => void;
+  onStar: (id: string) => void;
+  onDelete: (id: string) => void;
   onCopy: () => void;
   onForward: (id: string) => void;
   onOpenSettings: () => void;
@@ -998,6 +1278,9 @@ function InboxView({
                       {email.status === "New" && (
                         <span className="h-1.5 w-1.5 rounded-full bg-blue-500" />
                       )}
+                      {email.starred && (
+                        <Star className="h-3 w-3 fill-amber-400 text-amber-400" />
+                      )}
                     </div>
                   </div>
                   <p className="mt-2 truncate text-[11px] text-slate-700">
@@ -1030,9 +1313,31 @@ function InboxView({
                   Received {selected.received}
                 </p>
               </div>
-              <span className="rounded-md border border-slate-200 bg-slate-100 px-2 py-1 text-[10px] text-slate-600">
-                {selected.ref}
-              </span>
+              <div className="flex items-center gap-1.5">
+                <span className="rounded-md border border-slate-200 bg-slate-100 px-2 py-1 text-[10px] text-slate-600">
+                  {selected.ref}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => onStar(selected.id)}
+                  aria-label={selected.starred ? "Unstar email" : "Star email"}
+                  title={selected.starred ? "Unstar" : "Star"}
+                  className="rounded-md border border-slate-200 bg-slate-50 p-1.5 text-slate-500 transition hover:bg-amber-50 hover:text-amber-600"
+                >
+                  <Star
+                    className={`h-3.5 w-3.5 ${selected.starred ? "fill-amber-400 text-amber-500" : ""}`}
+                  />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onDelete(selected.id)}
+                  aria-label="Delete email"
+                  title="Delete email"
+                  className="rounded-md border border-slate-200 bg-slate-50 p-1.5 text-slate-500 transition hover:bg-red-50 hover:text-red-600"
+                >
+                  <Trash2 className="h-3.5 w-3.5" />
+                </button>
+              </div>
             </div>
 
             <div className="mt-4 flex flex-wrap gap-1.5">
@@ -1041,10 +1346,12 @@ function InboxView({
                 {selected.category}
               </span>
               <PriorityBadge priority={selected.priority} />
-              <span className="inline-flex items-center gap-1 rounded-md border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[10px] font-medium text-emerald-700">
-                <Bot className="h-3 w-3" />
-                AI processed
-              </span>
+              {selected.category !== "Uncategorized" && (
+                <span className="inline-flex items-center gap-1 rounded-md border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[10px] font-medium text-emerald-700">
+                  <Bot className="h-3 w-3" />
+                  AI processed
+                </span>
+              )}
               <StatusBadge status={selected.status} />
             </div>
 
@@ -1130,6 +1437,7 @@ function InboxView({
               <textarea
                 value={selectedDraft}
                 onChange={(event) => onDraftChange(event.target.value)}
+                onBlur={(event) => onDraftBlur(event.target.value)}
                 rows={5}
                 aria-label="Edit AI reply"
                 className="w-full resize-y rounded-lg border border-slate-200 bg-slate-50 p-3 text-xs leading-6 text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-blue-400"
@@ -1572,13 +1880,7 @@ function SettingsView({
   onToggle,
   onPhone,
 }: {
-  settings: {
-    autoForward: boolean;
-    autoDraft: boolean;
-    digest: boolean;
-    highOnly: boolean;
-    phone: string;
-  };
+  settings: DashboardSettings;
   onToggle: (key: "autoForward" | "autoDraft" | "digest" | "highOnly") => void;
   onPhone: (phone: string) => void;
 }) {
@@ -1640,15 +1942,17 @@ function SettingsView({
             <div className="space-y-3 p-4">
               <div className="flex items-center justify-between text-xs">
                 <span className="text-slate-600">WhatsApp</span>
-                <span className="text-emerald-600">Connected</span>
+                <span className={settings.phone ? "text-emerald-600" : "text-amber-600"}>
+                  {settings.phone ? "Configured" : "Not configured"}
+                </span>
               </div>
               <div className="flex items-center justify-between text-xs">
                 <span className="text-slate-600">Email account</span>
                 <span className="text-emerald-600">Connected</span>
               </div>
               <div className="flex items-center justify-between text-xs">
-                <span className="text-slate-600">AI worker</span>
-                <span className="text-emerald-600">3 queues online</span>
+                <span className="text-slate-600">Gmail sync</span>
+                <span className="text-emerald-600">Ready</span>
               </div>
             </div>
           </Panel>
