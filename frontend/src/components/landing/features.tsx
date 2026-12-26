@@ -3,6 +3,7 @@ import type { LucideIcon } from "lucide-react";
 import { SectionHeading } from "./section-heading";
 
 type Feature = {
+  number: string;
   icon: LucideIcon;
   title: string;
   description: string;
@@ -11,75 +12,77 @@ type Feature = {
 
 const features: Feature[] = [
   {
+    number: "01",
     icon: BrainCircuit,
-    title: "AI Email Intelligence",
+    title: "Email intelligence",
     description:
-      "Every incoming message is understood, categorized and scored so nothing important slips through.",
+      "Every incoming message is categorized, summarized and scored so urgent requests never get buried.",
     tag: "Classification · priority",
   },
   {
+    number: "02",
     icon: Sparkles,
-    title: "Smart Reply Generation",
+    title: "Reply drafts",
     description:
-      "Context-aware drafts written in your tone, ready to review and send in a single click.",
-    tag: "Drafts on demand",
+      "Context-aware drafts in selectable tones, editable in place and ready to approve in one click.",
+    tag: "Professional · friendly · concise",
   },
   {
+    number: "03",
     icon: Workflow,
-    title: "Background Automation",
+    title: "Live automation",
     description:
-      "Queued workers handle the heavy lifting asynchronously — reliable, retry-safe and observable.",
-    tag: "Redis · BullMQ workers",
+      "Automation rules, starred mail and activity logs are stored in PostgreSQL and stay in sync.",
+    tag: "Prisma · PostgreSQL",
   },
   {
+    number: "04",
     icon: MessageCircle,
-    title: "WhatsApp Notifications",
+    title: "WhatsApp alerts",
     description:
-      "Time-sensitive emails and processing updates pushed straight to the channel you already check.",
-    tag: "Real-time alerts",
+      "Forward important summaries straight to your phone, with a full delivery log in the dashboard.",
+    tag: "Instant delivery",
   },
 ];
 
 export function Features() {
   return (
-    <section id="features" className="relative scroll-mt-24 py-24 sm:py-28">
+    <section id="features" className="scroll-mt-24 py-24 sm:py-28">
       <div className="mx-auto w-full max-w-7xl px-5 sm:px-6 lg:px-8">
         <SectionHeading
-          eyebrow="Features"
+          eyebrow="Capabilities"
           title={
             <>
               Everything your inbox needs,{" "}
-              <span className="bg-gradient-to-r from-white to-blue-300 bg-clip-text text-transparent">
-                nothing it doesn’t
+              <span className="font-serif italic font-normal text-rust">
+                nothing it doesn&apos;t.
               </span>
             </>
           }
-          description="Four focused capabilities that turn an overwhelming inbox into a calm, automated workflow."
+          description="Four sharp tools that turn an overwhelming inbox into a calm, deliberate workflow."
         />
 
-        <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {features.map((feature) => (
             <article
-              key={feature.title}
-              className="group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.025] p-6 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.05)] transition-all duration-300 hover:-translate-y-1 hover:border-white/20 hover:bg-white/[0.04] hover:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08),0_30px_60px_-35px_rgba(59,130,246,0.55)]"
+              key={feature.number}
+              className="ink-card flex flex-col p-6 transition-transform duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5"
             >
-              {/* hover spotlight */}
-              <div className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-gradient-to-br from-blue-600/25 to-transparent opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-100" />
-
-              <div className="relative flex h-11 w-11 items-center justify-center rounded-xl bg-white/[0.07] text-slate-300 ring-1 ring-inset ring-white/10 transition-all duration-300 group-hover:bg-blue-500/15 group-hover:text-blue-300 group-hover:ring-blue-500/40">
-                <feature.icon className="h-5 w-5" />
+              <div className="flex items-start justify-between">
+                <span className="flex h-11 w-11 items-center justify-center border-2 border-ink bg-lime">
+                  <feature.icon className="h-5 w-5 text-ink" />
+                </span>
+                <span className="font-mono text-2xl font-bold text-paper-2">
+                  {feature.number}
+                </span>
               </div>
-
-              <h3 className="relative mt-5 text-base font-semibold text-white">
+              <h3 className="mt-6 text-xl font-bold tracking-tight text-ink">
                 {feature.title}
               </h3>
-
-              <p className="relative mt-2.5 text-sm leading-6 text-slate-400">
+              <p className="mt-2.5 flex-1 text-sm leading-6 text-ink-soft">
                 {feature.description}
               </p>
-
-              <div className="relative mt-5 flex items-center gap-2 border-t border-white/[0.08] pt-4 text-[11px] font-medium uppercase tracking-wider text-slate-500 transition-colors duration-300 group-hover:text-blue-300">
-                <span className="h-1.5 w-1.5 rounded-full bg-current" />
+              <div className="mt-6 border-t-2 border-ink pt-3 ink-label text-rust">
                 {feature.tag}
               </div>
             </article>

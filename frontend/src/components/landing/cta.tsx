@@ -1,43 +1,35 @@
 import Link from "next/link";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { ArrowUpRight, Zap } from "lucide-react";
 
 export function CTA() {
   return (
-    <section className="relative overflow-hidden border-t border-white/[0.06] py-24 sm:py-28">
-      <div className="pointer-events-none absolute inset-0 -z-10">
-        <div className="eb-grid absolute inset-0 opacity-70" />
-        <div className="absolute left-1/2 top-1/2 h-[420px] w-[820px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-blue-600/[0.16] blur-[130px]" />
-      </div>
-
-      <div className="mx-auto w-full max-w-4xl px-5 text-center sm:px-6">
-        <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-white shadow-[0_20px_45px_-18px_rgba(255,255,255,0.55)] ring-1 ring-inset ring-white/25">
-          <Sparkles className="h-6 w-6 text-[#070809]" />
+    <section className="border-t-2 border-ink bg-ink py-24 text-paper sm:py-28">
+      <div className="ink-grid-dark pointer-events-none absolute inset-0 opacity-60" aria-hidden />
+      <div className="relative mx-auto w-full max-w-4xl px-5 text-center sm:px-6">
+        <span className="mx-auto flex h-14 w-14 items-center justify-center border-2 border-lime bg-lime text-ink shadow-[4px_4px_0_var(--rust)]">
+          <Zap className="h-6 w-6" />
         </span>
 
-        <h2 className="mt-7 text-3xl font-bold leading-[1.1] tracking-tight text-white sm:text-5xl">
+        <h2 className="mt-7 text-4xl font-bold leading-[1.02] tracking-tight sm:text-6xl">
           Ready to make your{" "}
-          <span className="bg-gradient-to-r from-white to-blue-300 bg-clip-text text-transparent">
+          <span className="font-serif italic font-normal text-lime">
             inbox smarter?
           </span>
         </h2>
 
-        <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-slate-400 sm:text-lg sm:leading-8">
-          Let EmailBot take care of repetitive email tasks so you can focus on
-          what really matters.
+        <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-paper/70 sm:text-lg">
+          Let EmailBot handle the repetitive email work so you can spend your
+          attention on the messages that actually matter.
         </p>
 
-        <div className="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row">
-          <Link
-            href="/signup"
-            className="group inline-flex w-full items-center justify-center gap-2 rounded-xl bg-white px-7 py-4 text-sm font-semibold text-[#070809] shadow-[0_25px_60px_-25px_rgba(255,255,255,0.55)] ring-1 ring-inset ring-white/20 transition-all duration-200 hover:-translate-y-0.5 hover:bg-slate-200 sm:w-auto sm:text-base"
-          >
+        <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <Link href="/signup" className="ink-btn ink-btn-lime px-7 py-4 text-sm">
             Get started with EmailBot
-            <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
+            <ArrowUpRight className="h-4 w-4" />
           </Link>
-
           <Link
             href="/login"
-            className="inline-flex w-full items-center justify-center rounded-xl border border-white/10 bg-white/[0.03] px-7 py-4 text-sm font-semibold text-slate-200 transition-all duration-200 hover:border-white/20 hover:bg-white/[0.06] sm:w-auto sm:text-base"
+            className="ink-btn border-paper bg-ink text-paper shadow-[3px_3px_0_var(--lime)] px-7 py-4 text-sm"
           >
             I already have an account
           </Link>

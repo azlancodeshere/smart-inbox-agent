@@ -1,6 +1,5 @@
 import { Bell, Brain, Mail, ServerCog } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
-import { SectionHeading } from "./section-heading";
 
 type Step = {
   number: string;
@@ -13,33 +12,30 @@ type Step = {
 const steps: Step[] = [
   {
     number: "01",
-    title: "Receive",
-    description: "EmailBot receives every new email the moment it lands.",
-    meta: "Inbound capture",
+    title: "Sync",
+    description: "Connect Google once and pull your recent Gmail messages into EmailBot.",
+    meta: "Gmail API · OAuth",
     icon: Mail,
   },
   {
     number: "02",
-    title: "Analyze",
-    description:
-      "AI reads intent, assigns a category and scores how urgent it is.",
-    meta: "Intent · category · priority",
+    title: "Understand",
+    description: "Intent, category, priority score and a short summary land on every email.",
+    meta: "Category · priority",
     icon: Brain,
   },
   {
     number: "03",
-    title: "Process",
-    description:
-      "Background workers build a response while you keep working.",
-    meta: "Queue-backed workers",
+    title: "Draft",
+    description: "Pick a tone, edit the reply, and send it when you're happy with it.",
+    meta: "Editable drafts",
     icon: ServerCog,
   },
   {
     number: "04",
     title: "Notify",
-    description:
-      "Important updates reach you instantly over WhatsApp.",
-    meta: "Delivery alerts",
+    description: "Forward summaries to WhatsApp and watch everything in the activity log.",
+    meta: "WhatsApp · activity",
     icon: Bell,
   },
 ];
@@ -48,56 +44,50 @@ export function Workflow() {
   return (
     <section
       id="workflow"
-      className="relative scroll-mt-24 overflow-hidden border-y border-white/[0.06] bg-white/[0.015] py-24 sm:py-28"
+      className="scroll-mt-24 border-y-2 border-ink bg-ink py-24 text-paper sm:py-28"
     >
-      <div className="pointer-events-none absolute left-1/2 top-0 h-[320px] w-[760px] -translate-x-1/2 rounded-full bg-blue-600/[0.08] blur-[120px]" />
-
+      <div className="ink-grid-dark pointer-events-none absolute inset-0 opacity-60" aria-hidden />
       <div className="relative mx-auto w-full max-w-7xl px-5 sm:px-6 lg:px-8">
-        <SectionHeading
-          eyebrow="How it works"
-          accent="text-blue-400"
-          title={
-            <>
-              From inbox to action in{" "}
-              <span className="bg-gradient-to-r from-blue-400 to-blue-400 bg-clip-text text-transparent">
-                four steps
-              </span>
-            </>
-          }
-          description="A continuous pipeline: emails flow in, get understood, are handled in the background, and you only hear about what matters."
-        />
+        <div className="relative">
+          <p className="ink-label inline-flex items-center gap-2 text-lime">
+            <span className="inline-block h-2.5 w-2.5 bg-lime" />
+            The pipeline
+          </p>
+          <h2 className="mt-4 max-w-3xl text-4xl font-bold leading-[1.03] tracking-tight sm:text-5xl lg:text-[3.5rem]">
+            From inbox to action in{" "}
+            <span className="font-serif italic font-normal text-lime">four steps.</span>
+          </h2>
+          <p className="mt-5 max-w-2xl text-base leading-7 text-paper/70 sm:text-lg">
+            A clear, inspectable flow: mail comes in, gets understood, is drafted
+            for your approval, and only the important things reach your phone.
+          </p>
+        </div>
 
-        <div className="relative mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
-          {/* connecting line (visible between cards on large screens) */}
-          <div
-            aria-hidden
-            className="pointer-events-none absolute left-6 right-6 top-[46px] hidden h-px bg-gradient-to-r from-blue-500/50 via-blue-400/30 to-white/10 lg:block"
-          />
-
-          {steps.map((step) => (
+        <div className="mt-14 grid border-2 border-paper/30 sm:grid-cols-2 lg:grid-cols-4">
+          {steps.map((step, index) => (
             <article
               key={step.number}
-              className="group relative z-10 rounded-2xl border border-white/[0.07] bg-[#0B0C0F] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-white/15"
+              className={`flex flex-col p-6 transition-colors duration-150 hover:bg-paper/10 ${
+                index !== steps.length - 1 ? "lg:border-r-2 lg:border-paper/30" : ""
+              } ${index < 2 ? "border-b-2 border-paper/30 sm:border-b-0" : ""} ${
+                index === 0 ? "sm:border-r-2 sm:border-paper/30" : ""
+              }`}
             >
               <div className="flex items-start justify-between">
-                <span className="relative flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500/25 to-white/[0.06] ring-1 ring-inset ring-white/10 transition duration-300 group-hover:ring-blue-400/50">
-                  <step.icon className="h-5 w-5 text-blue-300" />
+                <span className="flex h-11 w-11 items-center justify-center border-2 border-lime bg-lime text-ink">
+                  <step.icon className="h-5 w-5" />
                 </span>
-
-                <span className="text-3xl font-black leading-none tracking-tighter text-white/[0.07] transition-colors duration-300 group-hover:text-white/15">
+                <span className="font-mono text-4xl font-bold leading-none text-paper/20">
                   {step.number}
                 </span>
               </div>
-
-              <h3 className="mt-5 text-lg font-semibold text-white">
+              <h3 className="mt-7 text-2xl font-bold tracking-tight text-paper">
                 {step.title}
               </h3>
-
-              <p className="mt-2 text-sm leading-6 text-slate-400">
+              <p className="mt-2 flex-1 text-sm leading-6 text-paper/70">
                 {step.description}
               </p>
-
-              <p className="mt-4 border-t border-white/[0.06] pt-3 text-[11px] font-medium uppercase tracking-wider text-slate-500 transition-colors duration-300 group-hover:text-blue-300">
+              <p className="mt-6 border-t border-paper/25 pt-3 ink-label text-lime">
                 {step.meta}
               </p>
             </article>

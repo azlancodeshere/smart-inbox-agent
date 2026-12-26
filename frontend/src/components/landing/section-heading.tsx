@@ -5,7 +5,6 @@ type SectionHeadingProps = {
   title: ReactNode;
   description?: string;
   align?: "center" | "left";
-  accent?: string;
 };
 
 export function SectionHeading({
@@ -13,24 +12,20 @@ export function SectionHeading({
   title,
   description,
   align = "center",
-  accent = "text-blue-400",
 }: SectionHeadingProps) {
   const isCenter = align === "center";
 
   return (
-    <div className={isCenter ? "mx-auto max-w-2xl text-center" : "max-w-2xl"}>
-      <p
-        className={`text-xs font-semibold uppercase tracking-[0.28em] ${accent}`}
-      >
+    <div className={isCenter ? "mx-auto max-w-3xl text-center" : "max-w-2xl"}>
+      <p className="ink-label inline-flex items-center gap-2 text-rust">
+        <span className="inline-block h-2.5 w-2.5 bg-rust" />
         {eyebrow}
       </p>
-
-      <h2 className="mt-4 text-3xl font-bold leading-[1.12] tracking-tight text-white sm:text-4xl lg:text-[2.75rem]">
+      <h2 className="mt-4 text-4xl font-bold leading-[1.03] tracking-tight text-ink sm:text-5xl lg:text-[3.5rem]">
         {title}
       </h2>
-
       {description && (
-        <p className="mt-5 text-base leading-7 text-slate-400 sm:text-lg sm:leading-8">
+        <p className="mt-5 max-w-2xl text-base leading-7 text-ink-soft sm:text-lg">
           {description}
         </p>
       )}
