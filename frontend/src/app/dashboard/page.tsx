@@ -9,7 +9,13 @@ export const instant = false;
 
 export default async function DashboardPage() {
   await connection();
-  const session = await auth();
+
+  let session;
+  try {
+    session = await auth();
+  } catch {
+    redirect("/login");
+  }
 
   if (!session?.user) {
     redirect("/login");
