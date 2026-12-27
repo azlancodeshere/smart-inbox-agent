@@ -72,26 +72,26 @@ interface DashboardUser {
 }
 
 const avatarTones: Record<Tone, string> = {
-  blue: "bg-lime text-ink border-2 border-ink",
-  sky: "bg-paper-2 text-ink border-2 border-ink",
-  violet: "bg-rust text-surface border-2 border-ink",
-  amber: "bg-ink text-lime border-2 border-ink",
-  slate: "bg-paper-2 text-ink-soft border-2 border-ink",
+  blue: "bg-[#D9F2E6] text-ink border border-[#D5E6DC]",
+  sky: "bg-[#EEF5F0] text-ink border border-[#D5E6DC]",
+  violet: "bg-[#D9664A] text-surface border border-[#D5E6DC]",
+  amber: "bg-teal text-lime border border-[#D5E6DC]",
+  slate: "bg-[#EEF5F0] text-ink-soft border border-[#D5E6DC]",
 };
 
 const iconTones: Record<Tone, string> = {
-  blue: "bg-lime text-ink border-2 border-ink",
-  sky: "bg-paper-2 text-ink border-2 border-ink",
-  violet: "bg-rust text-surface border-2 border-ink",
-  amber: "bg-ink text-lime border-2 border-ink",
-  slate: "bg-paper-2 text-ink-soft border-2 border-ink",
+  blue: "bg-[#D9F2E6] text-ink border border-[#D5E6DC]",
+  sky: "bg-[#EEF5F0] text-ink border border-[#D5E6DC]",
+  violet: "bg-[#D9664A] text-surface border border-[#D5E6DC]",
+  amber: "bg-teal text-lime border border-[#D5E6DC]",
+  slate: "bg-[#EEF5F0] text-ink-soft border border-[#D5E6DC]",
 };
 
 const statTones: Record<string, string> = {
-  blue: "bg-lime text-ink border-2 border-ink",
-  violet: "bg-ink text-lime border-2 border-ink",
-  amber: "bg-rust text-surface border-2 border-ink",
-  sky: "bg-paper-2 text-ink border-2 border-ink",
+  blue: "bg-[#D9F2E6] text-ink border border-[#D5E6DC]",
+  violet: "bg-teal text-lime border border-[#D5E6DC]",
+  amber: "bg-[#D9664A] text-surface border border-[#D5E6DC]",
+  sky: "bg-[#EEF5F0] text-ink border border-[#D5E6DC]",
 };
 
 const statIcons: Record<string, LucideIcon> = {
@@ -104,26 +104,26 @@ const statIcons: Record<string, LucideIcon> = {
 const priorityMeta: Record<Priority, { label: string; className: string; icon: LucideIcon }> = {
   high: {
     label: "High",
-    className: "border-2 border-ink bg-rust text-surface",
+    className: "border border-[#D5E6DC] bg-[#D9664A] text-surface",
     icon: Zap,
   },
   medium: {
     label: "Medium",
-    className: "border-2 border-ink bg-lime text-ink",
+    className: "border border-[#D5E6DC] bg-[#D9F2E6] text-ink",
     icon: ActivityIcon,
   },
   low: {
     label: "Low",
-    className: "border-2 border-ink bg-paper-2 text-ink-soft",
+    className: "border border-[#D5E6DC] bg-[#EEF5F0] text-ink-soft",
     icon: Clock3,
   },
 };
 
 const statusClass: Record<MailStatus, string> = {
-  New: "border-2 border-ink bg-lime text-ink",
-  Reviewed: "border-2 border-ink bg-paper-2 text-ink-soft",
-  Replied: "border-2 border-ink bg-ink text-lime",
-  Forwarded: "border-2 border-ink bg-rust text-surface",
+  New: "border border-[#D5E6DC] bg-[#D9F2E6] text-ink",
+  Reviewed: "border border-[#D5E6DC] bg-[#EEF5F0] text-ink-soft",
+  Replied: "border border-[#D5E6DC] bg-teal text-lime",
+  Forwarded: "border border-[#D5E6DC] bg-[#D9664A] text-surface",
 };
 
 const activityIcons: Record<ActivityEvent["icon"], LucideIcon> = {
@@ -521,12 +521,12 @@ export function DashboardShell({ user }: { user: DashboardUser }) {
         <div className="ink-noise absolute inset-0" />
       </div>
 
-      <aside className="sticky top-0 hidden h-screen w-60 shrink-0 flex-col border-r-2 border-ink bg-ink px-3 py-5 text-paper lg:flex">
+      <aside className="sticky top-0 hidden h-screen w-60 shrink-0 flex-col border-r border-[#D5E6DC] bg-gradient-to-b from-[#176B5B] to-[#1F8A73] px-3 py-5 text-white lg:flex">
         <div className="px-2">
           <SidebarLogo />
         </div>
 
-        <p className="px-3 pb-2 pt-8 ink-label text-lime">Workspace</p>
+        <p className="px-3 pb-2 pt-8 ink-label text-[#C9ECDA]">Workspace</p>
         <nav className="flex flex-col gap-1">
           {navItems.map((item) => (
             <button
@@ -534,10 +534,10 @@ export function DashboardShell({ user }: { user: DashboardUser }) {
               type="button"
               onClick={() => navigate(item.key)}
               aria-current={view === item.key ? "page" : undefined}
-              className={`flex items-center justify-between px-3 py-2.5 text-sm font-semibold transition ${
+              className={`flex items-center justify-between rounded-xl px-3 py-2.5 text-sm font-semibold transition ${
                 view === item.key
-                  ? "border-2 border-lime bg-lime text-ink"
-                  : "border-2 border-transparent text-paper/70 hover:border-paper/30 hover:text-paper"
+                  ? "bg-white text-teal shadow-[0_6px_16px_-8px_rgba(0,0,0,0.3)]"
+                  : "text-white/80 hover:bg-white/10 hover:text-white"
               }`}
             >
               <span className="flex items-center gap-2.5">
@@ -546,10 +546,10 @@ export function DashboardShell({ user }: { user: DashboardUser }) {
               </span>
               {item.count ? (
                 <span
-                  className={`px-1.5 py-0.5 font-mono text-[10px] font-bold ${
+                  className={`rounded-full px-1.5 py-0.5 font-mono text-[10px] font-bold ${
                     view === item.key
-                      ? "bg-ink text-lime"
-                      : "bg-paper/15 text-paper"
+                      ? "bg-[#D9F2E6] text-teal"
+                      : "bg-white/15 text-white"
                   }`}
                 >
                   {item.count}
@@ -560,33 +560,33 @@ export function DashboardShell({ user }: { user: DashboardUser }) {
         </nav>
 
         <div className="mt-auto space-y-3">
-          <div className="border-2 border-paper/30 p-3">
-            <div className="flex items-center gap-2 ink-label text-lime">
+          <div className="rounded-2xl border border-white/20 bg-white/10 p-3">
+            <div className="flex items-center gap-2 ink-label text-[#C9ECDA]">
               <span className="relative flex h-1.5 w-1.5">
-                <span className="eb-ping absolute inline-flex h-full w-full rounded-full bg-lime" />
-                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-lime" />
+                <span className="eb-ping absolute inline-flex h-full w-full rounded-full bg-[#D9F2E6]" />
+                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#D9F2E6]" />
               </span>
               System online
             </div>
-            <p className="mt-1 font-mono text-[10px] text-paper/60">
+            <p className="mt-1 font-mono text-[10px] text-white/70">
               PostgreSQL · Live sync
             </p>
           </div>
 
-          <div className="flex items-center gap-2.5 border-2 border-paper/30 p-2.5">
+          <div className="flex items-center gap-2.5 rounded-2xl border border-white/20 bg-white/10 p-2.5">
             <Avatar user={user} size="sm" />
             <div className="min-w-0 flex-1">
-              <p className="truncate text-xs font-semibold text-paper">
+              <p className="truncate text-xs font-semibold text-white">
                 {user.name ?? "Your account"}
               </p>
-              <p className="truncate font-mono text-[10px] text-paper/60">{user.email}</p>
+              <p className="truncate font-mono text-[10px] text-white/65">{user.email}</p>
             </div>
             <button
               type="button"
               onClick={() => signOut({ callbackUrl: "/login" })}
               aria-label="Sign out"
               title="Sign out"
-              className="p-1.5 text-paper/70 transition hover:text-rust"
+              className="p-1.5 text-white/75 transition hover:text-[#C85A3F]"
             >
               <LogOut className="h-3.5 w-3.5" />
             </button>
@@ -600,16 +600,16 @@ export function DashboardShell({ user }: { user: DashboardUser }) {
             type="button"
             aria-label="Close navigation"
             onClick={() => setMobileNav(false)}
-            className="absolute inset-0 bg-ink/70 backdrop-blur-sm"
+            className="absolute inset-0 bg-teal/70 backdrop-blur-sm"
           />
-          <aside className="absolute inset-y-0 left-0 flex w-72 flex-col border-r-2 border-ink bg-ink px-3 py-5 text-paper">
+          <aside className="absolute inset-y-0 left-0 flex w-72 flex-col border-r border-[#D5E6DC] bg-teal px-3 py-5 text-white">
             <div className="flex items-center justify-between px-2">
               <SidebarLogo />
               <button
                 type="button"
                 onClick={() => setMobileNav(false)}
                 aria-label="Close navigation"
-                className="p-2 text-paper/70 hover:text-rust"
+                className="p-2 text-white/75 hover:text-[#C85A3F]"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -620,10 +620,10 @@ export function DashboardShell({ user }: { user: DashboardUser }) {
                   key={item.key}
                   type="button"
                   onClick={() => navigate(item.key)}
-                  className={`flex items-center justify-between border-2 px-3 py-3 text-sm font-semibold transition ${
+                  className={`flex items-center justify-between rounded-xl px-3 py-3 text-sm font-semibold transition ${
                     view === item.key
-                      ? "border-lime bg-lime text-ink"
-                      : "border-transparent text-paper/70 hover:border-paper/30"
+                      ? "bg-white text-teal"
+                      : "text-white/80 hover:bg-white/10"
                   }`}
                 >
                   <span className="flex items-center gap-2.5">
@@ -639,7 +639,7 @@ export function DashboardShell({ user }: { user: DashboardUser }) {
             <button
               type="button"
               onClick={() => signOut({ callbackUrl: "/login" })}
-              className="mt-auto border-2 border-paper/30 px-3 py-2.5 ink-label text-paper hover:border-rust hover:text-rust"
+              className="mt-auto rounded-xl border border-white/20 px-3 py-2.5 ink-label text-white hover:bg-white/10"
             >
               Sign out
             </button>
@@ -648,12 +648,12 @@ export function DashboardShell({ user }: { user: DashboardUser }) {
       )}
 
       <div className="relative z-10 flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex h-16 items-center gap-3 border-b-2 border-ink bg-paper px-4 sm:px-6">
+        <header className="sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-[#D5E6DC] bg-paper px-4 sm:px-6">
           <button
             type="button"
             onClick={() => setMobileNav(true)}
             aria-label="Open navigation"
-            className="border-2 border-ink bg-surface p-2 text-ink lg:hidden"
+            className="border border-[#D5E6DC] bg-surface p-2 text-ink lg:hidden"
           >
             <Menu className="h-4 w-4" />
           </button>
@@ -668,7 +668,7 @@ export function DashboardShell({ user }: { user: DashboardUser }) {
           </div>
 
           <div className="ml-auto flex items-center gap-2 sm:gap-3">
-            <label className="hidden items-center gap-2 border-2 border-ink bg-paper-2 px-3 py-2 md:flex">
+            <label className="hidden items-center gap-2 border border-[#D5E6DC] bg-[#EEF5F0] px-3 py-2 md:flex">
               <Search className="h-3.5 w-3.5 text-ink-soft" />
               <input
                 value={query}
@@ -693,7 +693,7 @@ export function DashboardShell({ user }: { user: DashboardUser }) {
               type="button"
               onClick={() => void handleSync()}
               disabled={syncing}
-              className="inline-flex items-center gap-1.5 border-2 border-ink bg-paper-2 px-2.5 py-2 text-[11px] font-medium text-ink transition hover:bg-paper-2 disabled:opacity-60"
+              className="inline-flex items-center gap-1.5 border border-[#D5E6DC] bg-[#EEF5F0] px-2.5 py-2 text-[11px] font-medium text-ink transition hover:bg-[#EEF5F0] disabled:opacity-60"
             >
               {syncing ? (
                 <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -703,10 +703,10 @@ export function DashboardShell({ user }: { user: DashboardUser }) {
               <span className="hidden sm:inline">Sync Gmail</span>
             </button>
 
-            <span className="hidden items-center gap-1.5 ink-pill bg-lime px-2.5 py-1 sm:inline-flex">
+            <span className="hidden items-center gap-1.5 ink-pill bg-[#D9F2E6] px-2.5 py-1 sm:inline-flex">
               <span className="relative flex h-1.5 w-1.5">
-                <span className="eb-ping absolute inline-flex h-full w-full rounded-full bg-lime" />
-                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-lime" />
+                <span className="eb-ping absolute inline-flex h-full w-full rounded-full bg-[#D9F2E6]" />
+                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#D9F2E6]" />
               </span>
               Live
             </span>
@@ -720,10 +720,10 @@ export function DashboardShell({ user }: { user: DashboardUser }) {
                 }}
                 aria-label="Notifications"
                 aria-expanded={notificationsOpen}
-                className="relative border-2 border-ink bg-paper-2 p-2 text-ink-soft transition hover:text-ink"
+                className="relative border border-[#D5E6DC] bg-[#EEF5F0] p-2 text-ink-soft transition hover:text-ink"
               >
                 <Bell className="h-4 w-4" />
-                <span className="absolute right-1.5 top-1.5 h-1.5 w-1.5 rounded-full bg-lime border border-ink" />
+                <span className="absolute right-1.5 top-1.5 h-1.5 w-1.5 rounded-full bg-[#D9F2E6] border border-[#D5E6DC]" />
               </button>
               {notificationsOpen && (
                 <>
@@ -733,18 +733,18 @@ export function DashboardShell({ user }: { user: DashboardUser }) {
                     onClick={() => setNotificationsOpen(false)}
                     className="fixed inset-0 z-30 cursor-default"
                   />
-                  <div className="absolute right-0 z-40 mt-2 w-80 overflow-hidden ink-card shadow-[4px_4px_0_var(--ink)]">
-                    <div className="flex items-center justify-between border-b border-ink/30 px-4 py-3">
+                  <div className="absolute right-0 z-40 mt-2 w-80 overflow-hidden ink-card shadow-[0_12px_30px_-14px_rgba(23,107,91,0.22)]">
+                    <div className="flex items-center justify-between border-b border-[#D5E6DC] px-4 py-3">
                       <p className="text-xs font-semibold text-ink">Notifications</p>
                       <span className="text-[10px] text-ink-soft">Recent</span>
                     </div>
-                    <div className="eb-scroll max-h-80 divide-y divide-ink/20 overflow-y-auto">
+                    <div className="eb-scroll max-h-80 divide-y divide-[#D5E6DC] overflow-y-auto">
                       {activity.slice(0, 5).map((event) => {
                         const Icon = activityIcons[event.icon];
                         return (
                           <div key={event.id} className="flex gap-3 px-4 py-3">
                             <span
-                              className={`mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-[2px] ${iconTones[event.tone]}`}
+                              className={`mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-2xl ${iconTones[event.tone]}`}
                             >
                               <Icon className="h-3.5 w-3.5" />
                             </span>
@@ -777,7 +777,7 @@ export function DashboardShell({ user }: { user: DashboardUser }) {
                 }}
                 aria-label="Account menu"
                 aria-expanded={userMenuOpen}
-                className="flex items-center gap-1.5 border-2 border-ink bg-paper-2 p-1 pr-2 text-ink transition hover:bg-paper-2"
+                className="flex items-center gap-1.5 border border-[#D5E6DC] bg-[#EEF5F0] p-1 pr-2 text-ink transition hover:bg-[#EEF5F0]"
               >
                 <Avatar user={user} size="xs" />
                 <ChevronDown className="h-3 w-3 text-ink-soft" />
@@ -790,7 +790,7 @@ export function DashboardShell({ user }: { user: DashboardUser }) {
                     onClick={() => setUserMenuOpen(false)}
                     className="fixed inset-0 z-30 cursor-default"
                   />
-                  <div className="absolute right-0 z-40 mt-2 w-56 ink-card p-1.5 shadow-[4px_4px_0_var(--ink)]">
+                  <div className="absolute right-0 z-40 mt-2 w-56 ink-card p-1.5 shadow-[0_12px_30px_-14px_rgba(23,107,91,0.22)]">
                     <div className="px-2.5 py-2">
                       <p className="truncate text-xs font-medium text-ink">
                         {user.name ?? "Your account"}
@@ -799,18 +799,18 @@ export function DashboardShell({ user }: { user: DashboardUser }) {
                         {user.email}
                       </p>
                     </div>
-                    <div className="my-1 h-px bg-paper-2" />
+                    <div className="my-1 h-px bg-[#EEF5F0]" />
                     <button
                       type="button"
                       onClick={() => navigate("settings")}
-                      className="flex w-full items-center gap-2 rounded-[2px] px-2.5 py-2 text-left text-xs text-ink hover:bg-paper-2"
+                      className="flex w-full items-center gap-2 rounded-2xl px-2.5 py-2 text-left text-xs text-ink hover:bg-[#EEF5F0]"
                     >
                       <SettingsIcon className="h-3.5 w-3.5" /> Settings
                     </button>
                     <button
                       type="button"
                       onClick={() => signOut({ callbackUrl: "/login" })}
-                      className="flex w-full items-center gap-2 rounded-[2px] px-2.5 py-2 text-left text-xs text-rust hover:bg-rust/20"
+                      className="flex w-full items-center gap-2 rounded-2xl px-2.5 py-2 text-left text-xs text-[#C85A3F] hover:bg-[#D9664A]/20"
                     >
                       <LogOut className="h-3.5 w-3.5" /> Sign out
                     </button>
@@ -824,11 +824,11 @@ export function DashboardShell({ user }: { user: DashboardUser }) {
         <main className="mx-auto w-full max-w-[1680px] flex-1 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
           {loading ? (
             <div className="flex min-h-[50vh] flex-col items-center justify-center gap-3 text-ink-soft">
-              <Loader2 className="h-6 w-6 animate-spin text-rust" />
+              <Loader2 className="h-6 w-6 animate-spin text-[#C85A3F]" />
               <p className="text-sm">Loading your inbox…</p>
             </div>
           ) : loadError ? (
-            <div className="mx-auto max-w-lg rounded-[2px] border border-ink bg-surface p-6 text-center">
+            <div className="mx-auto max-w-lg rounded-2xl border border-[#D5E6DC] bg-surface p-6 text-center">
               <p className="text-sm font-semibold text-ink">Could not load your inbox</p>
               <p className="mt-2 text-xs text-ink-soft">{loadError}</p>
               <button
@@ -844,7 +844,7 @@ export function DashboardShell({ user }: { user: DashboardUser }) {
             </div>
           ) : !selected ? (
             <div className="mx-auto max-w-lg ink-card p-8 text-center">
-              <Inbox className="mx-auto h-8 w-8 text-rust" />
+              <Inbox className="mx-auto h-8 w-8 text-[#C85A3F]" />
               <h1 className="mt-4 text-xl font-bold text-ink">Your inbox is empty</h1>
               <p className="mt-2 text-sm text-ink-soft">
                 Connect your Google account and sync Gmail to bring your emails in.
@@ -936,7 +936,7 @@ export function DashboardShell({ user }: { user: DashboardUser }) {
       </div>
 
       {toast && (
-        <div className="fixed bottom-6 right-6 z-[60] flex items-center gap-2 rounded-[2px] border border-ink bg-surface px-4 py-3 text-sm text-ink shadow-[4px_4px_0_var(--ink)]">
+        <div className="fixed bottom-6 right-6 z-[60] flex items-center gap-2 rounded-2xl border border-[#D5E6DC] bg-surface px-4 py-3 text-sm text-ink shadow-[0_12px_30px_-14px_rgba(23,107,91,0.22)]">
           <CheckCircle2 className="h-4 w-4 text-ink" />
           {toast}
         </div>
@@ -948,11 +948,11 @@ export function DashboardShell({ user }: { user: DashboardUser }) {
 function SidebarLogo() {
   return (
     <Link href="/" className="inline-flex items-center gap-2.5" aria-label="EmailBot home">
-      <span className="flex h-9 w-9 items-center justify-center border-2 border-lime bg-lime shadow-[3px_3px_0_var(--rust)]">
-        <Bot className="h-5 w-5 text-ink" strokeWidth={2.4} />
+      <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white text-teal shadow-[0_10px_24px_-12px_rgba(0,0,0,0.3)]">
+        <Bot className="h-5 w-5" strokeWidth={2.4} />
       </span>
-      <span className="text-base font-bold tracking-tight text-paper">
-        EMAIL<span className="text-rust">BOT</span>
+      <span className="text-base font-bold tracking-tight text-white">
+        EMAIL<span className="text-[#C9ECDA]">BOT</span>
       </span>
     </Link>
   );
@@ -975,13 +975,13 @@ function Avatar({
         width={pixels}
         height={pixels}
         unoptimized
-        className={`${dimensions} shrink-0 rounded-[2px] object-cover border-2 border-ink`}
+        className={`${dimensions} shrink-0 rounded-2xl object-cover border border-[#D5E6DC]`}
       />
     );
   }
   return (
     <span
-      className={`${dimensions} flex shrink-0 items-center justify-center rounded-[2px] border-2 border-ink bg-lime font-mono font-bold text-ink`}
+      className={`${dimensions} flex shrink-0 items-center justify-center rounded-2xl border border-[#D5E6DC] bg-[#D9F2E6] font-mono font-bold text-ink`}
     >
       {(user.name ?? user.email ?? "?").charAt(0).toUpperCase()}
     </span>
@@ -1005,9 +1005,9 @@ function Panel({
     <section
       className={`ink-card ${className}`}
     >
-      <div className="flex items-center justify-between gap-2 border-b-2 border-ink px-4 py-3">
+      <div className="flex items-center justify-between gap-2 border-b border-[#D5E6DC] px-4 py-3">
         <div className="ink-label flex items-center gap-2 text-ink">
-          <Icon className="h-3.5 w-3.5 text-rust" />
+          <Icon className="h-3.5 w-3.5 text-[#C85A3F]" />
           {title}
         </div>
         {action}
@@ -1022,7 +1022,7 @@ function PriorityBadge({ priority }: { priority: Priority }) {
   const Icon = meta.icon;
   return (
     <span
-      className={`inline-flex items-center gap-1 rounded-[2px] border px-2 py-0.5 text-[10px] font-medium ${meta.className}`}
+      className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-medium ${meta.className}`}
     >
       <Icon className="h-3 w-3" />
       {meta.label} priority
@@ -1033,7 +1033,7 @@ function PriorityBadge({ priority }: { priority: Priority }) {
 function StatusBadge({ status }: { status: MailStatus }) {
   return (
     <span
-      className={`rounded-[2px] border px-2 py-0.5 text-[10px] font-medium ${statusClass[status]}`}
+      className={`rounded-full border px-2 py-0.5 text-[10px] font-medium ${statusClass[status]}`}
     >
       {status}
     </span>
@@ -1042,9 +1042,9 @@ function StatusBadge({ status }: { status: MailStatus }) {
 
 function ProgressBar({ value, tone }: { value: number; tone: "blue" | "amber" }) {
   return (
-    <div className="h-2.5 w-full overflow-hidden border-2 border-ink bg-paper-2">
+    <div className="h-2.5 w-full overflow-hidden rounded-full bg-[#E8F1EB]">
       <div
-        className={`h-full ${tone === "blue" ? "bg-ink" : "bg-rust"}`}
+        className={`h-full rounded-full ${tone === "blue" ? "bg-teal" : "bg-[#D9664A]"}`}
         style={{ width: `${Math.min(100, Math.max(0, value))}%` }}
       />
     </div>
@@ -1074,12 +1074,12 @@ function Toggle({
         aria-checked={checked}
         aria-label={label}
         onClick={onChange}
-        className={`relative mt-0.5 h-6 w-11 shrink-0 border-2 border-ink transition ${
-          checked ? "bg-lime" : "bg-paper-2"
+        className={`relative mt-0.5 h-6 w-11 shrink-0 rounded-full transition ${
+          checked ? "bg-teal" : "bg-[#DDE9E2]"
         }`}
       >
         <span
-          className={`absolute top-0.5 h-4 w-4 border-2 border-ink bg-ink transition-all ${
+          className={`absolute top-0.5 h-5 w-5 rounded-full bg-white shadow-sm transition-all ${
             checked ? "left-[22px]" : "left-0.5"
           }`}
         />
@@ -1152,7 +1152,7 @@ function InboxView({
           <p className="mt-1 text-sm text-ink-soft">Today · all mailboxes</p>
         </div>
         <div className="flex items-center gap-2">
-          <span className="border-2 border-ink bg-paper-2 px-3 py-2 text-xs text-ink-soft">
+          <span className="border border-[#D5E6DC] bg-[#EEF5F0] px-3 py-2 text-xs text-ink-soft">
             Last 7 days
           </span>
           <button
@@ -1175,7 +1175,7 @@ function InboxView({
             >
               <div className="flex items-start justify-between gap-2">
                 <p className="text-[11px] text-ink-soft">{stat.label}</p>
-                <span className={`rounded-[2px] p-1.5 ${statTones[stat.tone]}`}>
+                <span className={`rounded-2xl p-1.5 ${statTones[stat.tone]}`}>
                   <Icon className="h-3.5 w-3.5" />
                 </span>
               </div>
@@ -1195,14 +1195,14 @@ function InboxView({
           title="Inbox"
           icon={Inbox}
           action={
-            <span className="rounded border border-ink/30 bg-paper-2 px-1.5 py-0.5 text-[10px] text-ink-soft">
+            <span className="rounded border border-[#D5E6DC] bg-[#EEF5F0] px-1.5 py-0.5 text-[10px] text-ink-soft">
               {data.length}
             </span>
           }
           className="overflow-hidden"
         >
           <div className="eb-scroll space-y-1.5 overflow-x-hidden p-2.5 xl:max-h-[720px] xl:overflow-y-auto">
-            <label className="mb-1 flex items-center gap-2 border-2 border-ink bg-paper-2 px-2.5 py-2">
+            <label className="mb-1 flex items-center gap-2 border border-[#D5E6DC] bg-[#EEF5F0] px-2.5 py-2">
               <Search className="h-3.5 w-3.5 text-ink-soft" />
               <input
                 value={query}
@@ -1222,10 +1222,10 @@ function InboxView({
                   key={item}
                   type="button"
                   onClick={() => onFilter(item)}
-                  className={`rounded-[2px] px-2 py-1 text-[10px] font-medium transition ${
+                  className={`rounded-2xl px-2 py-1 text-[10px] font-medium transition ${
                     filter === item
-                      ? "border-2 border-ink bg-lime text-ink"
-                      : "text-ink-soft hover:bg-paper-2 hover:text-ink"
+                      ? "border border-[#D5E6DC] bg-[#D9F2E6] text-ink"
+                      : "text-ink-soft hover:bg-[#EEF5F0] hover:text-ink"
                   }`}
                 >
                   {item}
@@ -1246,15 +1246,15 @@ function InboxView({
                   key={email.id}
                   type="button"
                   onClick={() => onSelect(email.id)}
-                  className={`w-full rounded-[2px] border p-3 text-left transition ${
+                  className={`w-full rounded-2xl border p-3 text-left transition ${
                     active
-                      ? "border-2 border-ink bg-lime"
-                      : "border-2 border-transparent hover:border-ink hover:bg-paper-2/60"
+                      ? "border border-[#D5E6DC] bg-[#D9F2E6]"
+                      : "border-2 border-transparent hover:border-[#D5E6DC] hover:bg-[#EEF5F0]/70"
                   }`}
                 >
                   <div className="flex items-center gap-2.5">
                     <span
-                      className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-[2px] text-[10px] font-bold ${avatarTones[email.sender.tone]}`}
+                      className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-2xl text-[10px] font-bold ${avatarTones[email.sender.tone]}`}
                     >
                       {email.sender.initials}
                     </span>
@@ -1269,10 +1269,10 @@ function InboxView({
                     <div className="flex shrink-0 flex-col items-end gap-1">
                       <span className="text-[10px] text-ink-soft">{email.time}</span>
                       {email.status === "New" && (
-                        <span className="h-1.5 w-1.5 rounded-full bg-lime" />
+                        <span className="h-1.5 w-1.5 rounded-full bg-[#D9F2E6]" />
                       )}
                       {email.starred && (
-                        <Star className="h-3 w-3 fill-rust text-rust" />
+                        <Star className="h-3 w-3 fill-rust text-[#C85A3F]" />
                       )}
                     </div>
                   </div>
@@ -1307,7 +1307,7 @@ function InboxView({
                 </p>
               </div>
               <div className="flex items-center gap-1.5">
-                <span className="rounded-[2px] border border-ink/30 bg-paper-2 px-2 py-1 text-[10px] text-ink-soft">
+                <span className="rounded-2xl border border-[#D5E6DC] bg-[#EEF5F0] px-2 py-1 text-[10px] text-ink-soft">
                   {selected.ref}
                 </span>
                 <button
@@ -1315,10 +1315,10 @@ function InboxView({
                   onClick={() => onStar(selected.id)}
                   aria-label={selected.starred ? "Unstar email" : "Star email"}
                   title={selected.starred ? "Unstar" : "Star"}
-                  className="rounded-[2px] border border-ink/30 bg-paper-2/60 p-1.5 text-ink-soft transition hover:bg-rust/20 hover:text-rust"
+                  className="rounded-2xl border border-[#D5E6DC] bg-[#EEF5F0]/70 p-1.5 text-ink-soft transition hover:bg-[#D9664A]/20 hover:text-[#C85A3F]"
                 >
                   <Star
-                    className={`h-3.5 w-3.5 ${selected.starred ? "fill-rust text-rust" : ""}`}
+                    className={`h-3.5 w-3.5 ${selected.starred ? "fill-rust text-[#C85A3F]" : ""}`}
                   />
                 </button>
                 <button
@@ -1326,7 +1326,7 @@ function InboxView({
                   onClick={() => onDelete(selected.id)}
                   aria-label="Delete email"
                   title="Delete email"
-                  className="rounded-[2px] border border-ink/30 bg-paper-2/60 p-1.5 text-ink-soft transition hover:bg-rust/20 hover:text-rust"
+                  className="rounded-2xl border border-[#D5E6DC] bg-[#EEF5F0]/70 p-1.5 text-ink-soft transition hover:bg-[#D9664A]/20 hover:text-[#C85A3F]"
                 >
                   <Trash2 className="h-3.5 w-3.5" />
                 </button>
@@ -1334,13 +1334,13 @@ function InboxView({
             </div>
 
             <div className="mt-4 flex flex-wrap gap-1.5">
-              <span className="inline-flex items-center gap-1 rounded-[2px] border border-ink bg-lime px-2 py-0.5 text-[10px] font-medium text-rust">
+              <span className="inline-flex items-center gap-1 rounded-2xl border border-[#D5E6DC] bg-[#D9F2E6] px-2 py-0.5 text-[10px] font-medium text-[#C85A3F]">
                 <MessageCircle className="h-3 w-3" />
                 {selected.category}
               </span>
               <PriorityBadge priority={selected.priority} />
               {selected.category !== "Uncategorized" && (
-                <span className="inline-flex items-center gap-1 rounded-[2px] border border-ink bg-lime px-2 py-0.5 text-[10px] font-medium text-ink">
+                <span className="inline-flex items-center gap-1 rounded-2xl border border-[#D5E6DC] bg-[#D9F2E6] px-2 py-0.5 text-[10px] font-medium text-ink">
                   <Bot className="h-3 w-3" />
                   AI processed
                 </span>
@@ -1348,14 +1348,14 @@ function InboxView({
               <StatusBadge status={selected.status} />
             </div>
 
-            <div className="mt-4 whitespace-pre-line border-2 border-ink bg-paper-2 p-3.5 text-xs leading-6 text-ink-soft">
+            <div className="mt-4 whitespace-pre-line border border-[#D5E6DC] bg-[#EEF5F0] p-3.5 text-xs leading-6 text-ink-soft">
               {selected.body}
             </div>
 
             <div className="mt-4 grid gap-3 sm:grid-cols-2">
-              <div className="border-2 border-ink bg-paper-2 p-3">
+              <div className="border border-[#D5E6DC] bg-[#EEF5F0] p-3">
                 <p className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-ink-soft">
-                  <Sparkles className="h-3.5 w-3.5 text-rust" />
+                  <Sparkles className="h-3.5 w-3.5 text-[#C85A3F]" />
                   Classification
                 </p>
                 <p className="mt-2 text-sm font-semibold text-ink">
@@ -1368,9 +1368,9 @@ function InboxView({
                   {selected.confidence}% confidence
                 </p>
               </div>
-              <div className="border-2 border-ink bg-paper-2 p-3">
+              <div className="border border-[#D5E6DC] bg-[#EEF5F0] p-3">
                 <p className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-ink-soft">
-                  <Zap className="h-3.5 w-3.5 text-rust" />
+                  <Zap className="h-3.5 w-3.5 text-[#C85A3F]" />
                   Priority score
                 </p>
                 <p className="mt-2 text-sm font-semibold text-ink">
@@ -1400,16 +1400,16 @@ function InboxView({
             <ul className="space-y-2.5 p-4">
               {selected.summary.map((point) => (
                 <li key={point} className="flex gap-2.5 text-xs leading-5 text-ink">
-                  <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-rust" />
+                  <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#C85A3F]" />
                   {point}
                 </li>
               ))}
             </ul>
-            <div className="flex flex-wrap gap-1.5 border-t border-ink/30 px-4 py-3">
+            <div className="flex flex-wrap gap-1.5 border-t border-[#D5E6DC] px-4 py-3">
               {selected.tags.map((tag) => (
                 <span
                   key={tag}
-                  className="rounded border border-ink/30 bg-paper-2/60 px-2 py-0.5 text-[10px] text-ink-soft"
+                  className="rounded border border-[#D5E6DC] bg-[#EEF5F0]/70 px-2 py-0.5 text-[10px] text-ink-soft"
                 >
                   {tag}
                 </span>
@@ -1421,19 +1421,19 @@ function InboxView({
             title="AI-generated response"
             icon={Bot}
             action={
-              <span className="rounded border border-ink/30 bg-paper-2 px-1.5 py-0.5 text-[10px] text-ink-soft">
+              <span className="rounded border border-[#D5E6DC] bg-[#EEF5F0] px-1.5 py-0.5 text-[10px] text-ink-soft">
                 Draft · editable
               </span>
             }
           >
-            <div className="bg-paper-2/60 p-4">
+            <div className="bg-[#EEF5F0]/70 p-4">
               <textarea
                 value={selectedDraft}
                 onChange={(event) => onDraftChange(event.target.value)}
                 onBlur={(event) => onDraftBlur(event.target.value)}
                 rows={5}
                 aria-label="Edit AI reply"
-                className="w-full resize-y border-2 border-ink bg-paper-2 p-3 text-xs leading-6 text-ink outline-none transition placeholder:text-ink-soft focus:shadow-[3px_3px_0_var(--rust)]"
+                className="w-full resize-y border border-[#D5E6DC] bg-[#EEF5F0] p-3 text-xs leading-6 text-ink outline-none transition placeholder:text-ink-soft focus:shadow-[0_10px_28px_-14px_rgba(23,107,91,0.25)]"
               />
               <div className="mt-2 flex flex-wrap items-center gap-1.5">
                 <span className="mr-1 text-[10px] text-ink-soft">Tone</span>
@@ -1442,10 +1442,10 @@ function InboxView({
                     key={tone}
                     type="button"
                     onClick={() => onTone(index, tone)}
-                    className={`rounded-[2px] px-2 py-1 text-[10px] transition ${
+                    className={`rounded-2xl px-2 py-1 text-[10px] transition ${
                       draftIndex === index
-                        ? "border-2 border-ink bg-lime text-ink"
-                        : "text-ink-soft hover:bg-paper-2 hover:text-ink"
+                        ? "border border-[#D5E6DC] bg-[#D9F2E6] text-ink"
+                        : "text-ink-soft hover:bg-[#EEF5F0] hover:text-ink"
                     }`}
                   >
                     {tone}
@@ -1467,14 +1467,14 @@ function InboxView({
                 <button
                   type="button"
                   onClick={() => onRegenerate(selected.id)}
-                  className="rounded-[2px] border border-ink/30 px-3 py-2 text-xs text-ink transition hover:bg-paper-2"
+                  className="rounded-2xl border border-[#D5E6DC] px-3 py-2 text-xs text-ink transition hover:bg-[#EEF5F0]"
                 >
                   Regenerate
                 </button>
                 <button
                   type="button"
                   onClick={onCopy}
-                  className="inline-flex items-center gap-1.5 rounded-[2px] border border-ink/30 px-3 py-2 text-xs text-ink transition hover:bg-paper-2"
+                  className="inline-flex items-center gap-1.5 rounded-2xl border border-[#D5E6DC] px-3 py-2 text-xs text-ink transition hover:bg-[#EEF5F0]"
                 >
                   <Copy className="h-3.5 w-3.5" />
                   Copy
@@ -1499,12 +1499,12 @@ function InboxView({
                 <div key={step.label} className="min-w-0">
                   <div className="flex items-center gap-1.5">
                     <span
-                      className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-[2px] text-[9px] ${
+                      className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-2xl text-[9px] ${
                         step.state === "done"
-                          ? "border-2 border-ink bg-ink text-lime"
+                          ? "border border-[#D5E6DC] bg-teal text-lime"
                           : step.state === "active"
-                            ? "border border-ink bg-paper-2 text-ink-soft"
-                            : "border border-ink/30 bg-paper-2 text-ink-soft"
+                            ? "border border-[#D5E6DC] bg-[#EEF5F0] text-ink-soft"
+                            : "border border-[#D5E6DC] bg-[#EEF5F0] text-ink-soft"
                       }`}
                     >
                       {step.state === "done" ? <Check className="h-2.5 w-2.5" /> : index + 1}
@@ -1531,7 +1531,7 @@ function InboxView({
                 type="button"
                 onClick={onOpenSettings}
                 aria-label="Open WhatsApp settings"
-                className="text-[10px] text-rust hover:text-rust"
+                className="text-[10px] text-[#C85A3F] hover:text-[#C85A3F]"
               >
                 Settings
               </button>
@@ -1540,14 +1540,14 @@ function InboxView({
             <div className="p-4">
               <div className="flex items-center gap-2 text-xs font-medium text-ink">
                 <span className="relative flex h-1.5 w-1.5">
-                  <span className="eb-ping absolute inline-flex h-full w-full rounded-full bg-lime" />
-                  <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-lime" />
+                  <span className="eb-ping absolute inline-flex h-full w-full rounded-full bg-[#D9F2E6]" />
+                  <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#D9F2E6]" />
                 </span>
                 Connected
               </div>
               <p className="mt-1 text-xs text-ink">{settingsPhone}</p>
 
-              <div className="mt-4 border-2 border-ink bg-paper-2 p-3">
+              <div className="mt-4 border border-[#D5E6DC] bg-[#EEF5F0] p-3">
                 <p className="text-[10px] uppercase tracking-wider text-ink-soft">
                   This email
                 </p>
@@ -1589,19 +1589,19 @@ function InboxView({
               <button
                 type="button"
                 onClick={onOpenActivity}
-                className="text-[10px] text-rust hover:text-rust"
+                className="text-[10px] text-[#C85A3F] hover:text-[#C85A3F]"
               >
                 View all
               </button>
             }
           >
-            <div className="divide-y divide-ink/20">
+            <div className="divide-y divide-[#D5E6DC]">
               {activity.slice(0, 4).map((event) => {
                 const Icon = activityIcons[event.icon];
                 return (
                   <div key={event.id} className="flex gap-2.5 px-4 py-3">
                     <span
-                      className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-[2px] ${iconTones[event.tone]}`}
+                      className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-2xl ${iconTones[event.tone]}`}
                     >
                       <Icon className="h-3 w-3" />
                     </span>
@@ -1617,8 +1617,8 @@ function InboxView({
             </div>
           </Panel>
 
-          <div className="rounded-[2px] border border-ink bg-paper-2/60 p-4">
-            <div className="flex items-center gap-2 text-xs font-semibold text-rust">
+          <div className="rounded-2xl border border-[#D5E6DC] bg-[#EEF5F0]/70 p-4">
+            <div className="flex items-center gap-2 text-xs font-semibold text-[#C85A3F]">
               <ShieldCheck className="h-4 w-4" />
               You&apos;re in control
             </div>
@@ -1659,7 +1659,7 @@ function RepliesView({
             >
               <div className="flex items-start gap-3">
                 <span
-                  className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-[2px] text-[11px] font-bold ${avatarTones[email.sender.tone]}`}
+                  className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl text-[11px] font-bold ${avatarTones[email.sender.tone]}`}
                 >
                   {email.sender.initials}
                 </span>
@@ -1673,7 +1673,7 @@ function RepliesView({
                 </div>
                 <StatusBadge status={email.status} />
               </div>
-              <p className="mt-3 line-clamp-4 border-2 border-ink bg-paper-2 p-3 text-xs leading-5 text-ink-soft">
+              <p className="mt-3 line-clamp-4 border border-[#D5E6DC] bg-[#EEF5F0] p-3 text-xs leading-5 text-ink-soft">
                 {drafts[email.id] ?? email.draft}
               </p>
               <div className="mt-4 flex flex-wrap items-center gap-2">
@@ -1693,7 +1693,7 @@ function RepliesView({
                     <button
                       type="button"
                       onClick={() => onRegenerate(email.id)}
-                      className="rounded-[2px] border border-ink/30 px-3 py-2 text-[11px] text-ink hover:bg-paper-2"
+                      className="rounded-2xl border border-[#D5E6DC] px-3 py-2 text-[11px] text-ink hover:bg-[#EEF5F0]"
                     >
                       Regenerate
                     </button>
@@ -1702,7 +1702,7 @@ function RepliesView({
                 <button
                   type="button"
                   onClick={() => onInspect(email.id)}
-                  className="ml-auto text-[11px] text-rust hover:text-rust"
+                  className="ml-auto text-[11px] text-[#C85A3F] hover:text-[#C85A3F]"
                 >
                   Open inbox →
                 </button>
@@ -1735,13 +1735,13 @@ function WhatsAppView({
             Connected account
           </p>
           <div className="mt-3 flex items-center gap-3">
-            <span className="flex h-11 w-11 items-center justify-center border-2 border-ink bg-ink text-lime">
+            <span className="flex h-11 w-11 items-center justify-center border border-[#D5E6DC] bg-teal text-lime">
               <MessageCircle className="h-5 w-5" />
             </span>
             <div>
               <p className="text-lg font-semibold text-ink">{phone}</p>
               <p className="flex items-center gap-1.5 text-xs text-ink">
-                <span className="h-1.5 w-1.5 rounded-full bg-lime" />
+                <span className="h-1.5 w-1.5 rounded-full bg-[#D9F2E6]" />
                 Active · sending enabled
               </p>
             </div>
@@ -1769,7 +1769,7 @@ function WhatsAppView({
             </div>
             <div className="flex items-center justify-between text-xs">
               <span className="text-ink-soft">Pending</span>
-              <span className="font-semibold text-rust">
+              <span className="font-semibold text-[#C85A3F]">
                 {deliveries.filter((item) => item.whatsapp?.status !== "Delivered").length}
               </span>
             </div>
@@ -1781,7 +1781,7 @@ function WhatsAppView({
         <div className="eb-scroll overflow-x-auto">
           <table className="w-full min-w-[640px] text-left text-xs">
             <thead>
-              <tr className="border-b border-ink/30 text-[10px] uppercase tracking-wider text-ink-soft">
+              <tr className="border-b border-[#D5E6DC] text-[10px] uppercase tracking-wider text-ink-soft">
                 <th className="px-4 py-3 font-medium">Email</th>
                 <th className="px-4 py-3 font-medium">Recipient</th>
                 <th className="px-4 py-3 font-medium">Status</th>
@@ -1789,9 +1789,9 @@ function WhatsAppView({
                 <th className="px-4 py-3 font-medium text-right">Action</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-ink/20">
+            <tbody className="divide-y divide-[#D5E6DC]">
               {deliveries.map((email) => (
-                <tr key={email.id} className="hover:bg-paper-2/60">
+                <tr key={email.id} className="hover:bg-[#EEF5F0]/70">
                   <td className="px-4 py-3">
                     <p className="max-w-[240px] truncate font-medium text-ink">
                       {email.subject}
@@ -1803,12 +1803,12 @@ function WhatsAppView({
                   </td>
                   <td className="px-4 py-3">
                     <span
-                      className={`rounded-[2px] border px-2 py-0.5 text-[10px] ${
+                      className={`rounded-2xl border px-2 py-0.5 text-[10px] ${
                         email.whatsapp?.status === "Delivered"
-                          ? "border-ink bg-lime text-ink"
+                          ? "border-[#D5E6DC] bg-[#D9F2E6] text-ink"
                           : email.whatsapp?.status === "Sent"
-                            ? "border-ink bg-lime text-rust"
-                            : "border-ink bg-rust/20 text-rust"
+                            ? "border-[#D5E6DC] bg-[#D9F2E6] text-[#C85A3F]"
+                            : "border-[#D5E6DC] bg-[#D9664A]/20 text-[#C85A3F]"
                       }`}
                     >
                       {email.whatsapp?.status}
@@ -1819,7 +1819,7 @@ function WhatsAppView({
                     <button
                       type="button"
                       onClick={() => onForward(email.id)}
-                      className="text-[11px] text-rust hover:text-rust"
+                      className="text-[11px] text-[#C85A3F] hover:text-[#C85A3F]"
                     >
                       Resend
                     </button>
@@ -1845,10 +1845,10 @@ function ActivityView({ activity }: { activity: ActivityEvent[] }) {
             return (
               <li key={event.id} className="relative flex gap-4 pb-6 last:pb-0">
                 {index !== activity.length - 1 && (
-                  <span className="absolute left-[15px] top-8 h-[calc(100%-1.5rem)] w-px bg-paper-2" />
+                  <span className="absolute left-[15px] top-8 h-[calc(100%-1.5rem)] w-px bg-[#EEF5F0]" />
                 )}
                 <span
-                  className={`relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-[2px] ${iconTones[event.tone]}`}
+                  className={`relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-2xl ${iconTones[event.tone]}`}
                 >
                   <Icon className="h-4 w-4" />
                 </span>
@@ -1882,7 +1882,7 @@ function SettingsView({
       <Header title="Settings" subtitle="Tune how your assistant works" />
       <div className="grid gap-4 lg:grid-cols-2">
         <Panel title="Automation rules" icon={Zap}>
-          <div className="divide-y divide-ink/20 px-4">
+          <div className="divide-y divide-[#D5E6DC] px-4">
             <Toggle
               checked={settings.autoForward}
               onChange={() => onToggle("autoForward")}
@@ -1923,7 +1923,7 @@ function SettingsView({
                 id="whatsapp-number"
                 value={settings.phone}
                 onChange={(event) => onPhone(event.target.value)}
-                className="mt-2 w-full border-2 border-ink bg-paper-2 px-3 py-2.5 text-sm text-ink outline-none focus:shadow-[3px_3px_0_var(--rust)]"
+                className="mt-2 w-full border border-[#D5E6DC] bg-[#EEF5F0] px-3 py-2.5 text-sm text-ink outline-none focus:shadow-[0_10px_28px_-14px_rgba(23,107,91,0.25)]"
               />
               <p className="mt-2 text-[11px] leading-5 text-ink-soft">
                 AI summaries and notification alerts are sent to this number.
@@ -1935,7 +1935,7 @@ function SettingsView({
             <div className="space-y-3 p-4">
               <div className="flex items-center justify-between text-xs">
                 <span className="text-ink-soft">WhatsApp</span>
-                <span className={settings.phone ? "text-ink" : "text-rust"}>
+                <span className={settings.phone ? "text-ink" : "text-[#C85A3F]"}>
                   {settings.phone ? "Configured" : "Not configured"}
                 </span>
               </div>
