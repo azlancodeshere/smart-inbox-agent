@@ -19,7 +19,7 @@ export function ProductPreview() {
           title={
             <>
               One screen for your{" "}
-              <span className="font-serif italic font-normal text-rust">
+              <span className="font-serif italic font-normal text-[#C85A3F]">
                 entire email pipeline.
               </span>
             </>
@@ -30,7 +30,7 @@ export function ProductPreview() {
         <ul className="mx-auto mt-9 flex max-w-3xl flex-wrap justify-center gap-2.5">
           {highlights.map((item) => (
             <li key={item} className="ink-pill">
-              <Check className="h-3 w-3 text-rust" strokeWidth={3} />
+              <Check className="h-3 w-3 text-[#C85A3F]" strokeWidth={3} />
               {item}
             </li>
           ))}

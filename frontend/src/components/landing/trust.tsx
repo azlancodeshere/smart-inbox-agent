@@ -46,7 +46,7 @@ export function Trust() {
             title={
               <>
                 Designed around{" "}
-                <span className="font-serif italic font-normal text-rust">
+                <span className="font-serif italic font-normal text-[#C85A3F]">
                   four simple principles.
                 </span>
               </>
@@ -58,9 +58,9 @@ export function Trust() {
             {principles.map((principle) => (
               <div
                 key={principle.title}
-                className="flex items-start gap-4 border-2 border-ink bg-surface p-5 shadow-[3px_3px_0_var(--ink)] sm:p-6"
+                className="flex items-start gap-4 border border-[#D5E6DC] bg-surface p-5 shadow-[0_6px_18px_-10px_rgba(23,107,91,0.2)] sm:p-6"
               >
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center border-2 border-ink bg-ink text-lime">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center border border-[#D5E6DC] bg-teal text-lime">
                   <principle.icon className="h-5 w-5" />
                 </span>
                 <div>

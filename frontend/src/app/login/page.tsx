@@ -53,21 +53,21 @@ export default function LoginPage() {
     <main className="relative min-h-screen bg-paper text-ink">
       <div className="ink-grid pointer-events-none absolute inset-0 opacity-60" aria-hidden />
       <div className="relative mx-auto grid min-h-screen max-w-6xl lg:grid-cols-[0.9fr_1.1fr]">
-        <aside className="relative hidden flex-col justify-between border-r-2 border-ink bg-ink p-10 text-paper lg:flex">
+        <aside className="relative hidden flex-col justify-between border-r border-[#D5E6DC] bg-teal p-10 text-white lg:flex">
           <div className="ink-grid-dark pointer-events-none absolute inset-0 opacity-50" aria-hidden />
           <div className="relative">
             <p className="ink-label text-lime">EMAILBOT / ACCESS</p>
             <h1 className="mt-10 text-5xl font-bold leading-[0.98] tracking-tight">
               Take back your <span className="font-serif italic font-normal text-lime">inbox.</span>
             </h1>
-            <p className="mt-6 max-w-sm text-sm leading-6 text-paper/70">
+            <p className="mt-6 max-w-sm text-sm leading-6 text-white/75">
               Sign in to review priority mail, approve AI reply drafts and keep
               every WhatsApp alert in one place.
             </p>
           </div>
-          <div className="relative border-t-2 border-paper/25 pt-6">
+          <div className="relative border-t-2 border-white/20 pt-6">
             <p className="ink-label text-lime">● SYSTEM ONLINE</p>
-            <p className="mt-2 font-mono text-xs text-paper/60">
+            <p className="mt-2 font-mono text-xs text-white/65">
               Gmail sync · Priority scoring · Activity log
             </p>
           </div>
@@ -79,7 +79,7 @@ export default function LoginPage() {
           </div>
 
           <div className="ink-card w-full max-w-md p-7 sm:p-8">
-            <p className="ink-label text-rust">01 / SIGN IN</p>
+            <p className="ink-label text-[#C85A3F]">01 / SIGN IN</p>
             <h2 className="mt-3 text-3xl font-bold tracking-tight">Welcome back</h2>
             <p className="mt-1.5 text-sm text-ink-soft">
               Enter your credentials to open the workspace.
@@ -112,9 +112,9 @@ export default function LoginPage() {
             </div>
 
             <div className="my-6 flex items-center gap-3">
-              <span className="h-0.5 flex-1 bg-ink" />
+              <span className="h-0.5 flex-1 bg-teal" />
               <span className="ink-label text-ink-soft">OR WITH EMAIL</span>
-              <span className="h-0.5 flex-1 bg-ink" />
+              <span className="h-0.5 flex-1 bg-teal" />
             </div>
 
             <form onSubmit={handleLogin} className="space-y-4">
@@ -154,7 +154,7 @@ export default function LoginPage() {
               </div>
 
               {error && (
-                <div className="border-2 border-ink bg-rust px-3 py-2.5 text-xs font-semibold text-surface">
+                <div className="border border-[#D5E6DC] bg-[#D9664A] px-3 py-2.5 text-xs font-semibold text-surface">
                   {error}
                 </div>
               )}
@@ -176,7 +176,7 @@ export default function LoginPage() {
 
             <p className="mt-6 text-center text-sm text-ink-soft">
               New here?{" "}
-              <Link href="/signup" className="font-bold text-rust underline underline-offset-4">
+              <Link href="/signup" className="font-bold text-[#C85A3F] underline underline-offset-4">
                 Create an account
               </Link>
             </p>

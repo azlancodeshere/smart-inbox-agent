@@ -27,7 +27,7 @@ export function Navbar() {
     <header
       className={`sticky top-0 z-50 transition-colors duration-200 ${
         scrolled || open
-          ? "border-b-2 border-ink bg-paper/95 backdrop-blur-sm"
+          ? "border-b border-[#D5E6DC] bg-paper/95 backdrop-blur-sm"
           : "border-b-2 border-transparent bg-paper"
       }`}
     >
@@ -39,7 +39,7 @@ export function Navbar() {
             <Link
               key={link.href}
               href={link.href}
-              className="px-3 py-2 ink-label text-ink-soft transition-colors hover:text-rust"
+              className="px-3 py-2 ink-label text-ink-soft transition-colors hover:text-[#C85A3F]"
             >
               {link.label}
             </Link>
@@ -47,7 +47,7 @@ export function Navbar() {
         </div>
 
         <div className="hidden items-center gap-3 lg:flex">
-          <Link href="/login" className="ink-label text-ink transition-colors hover:text-rust">
+          <Link href="/login" className="ink-label text-ink transition-colors hover:text-[#C85A3F]">
             Log in
           </Link>
           <Link href="/signup" className="ink-btn ink-btn-lime">
@@ -61,14 +61,14 @@ export function Navbar() {
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
           aria-label={open ? "Close menu" : "Open menu"}
-          className="flex h-10 w-10 items-center justify-center border-2 border-ink bg-surface ink-btn lg:hidden"
+          className="flex h-10 w-10 items-center justify-center border border-[#D5E6DC] bg-surface ink-btn lg:hidden"
         >
           {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
       </nav>
 
       <div
-        className={`overflow-hidden border-t-2 border-ink bg-paper transition-[max-height,opacity] duration-200 lg:hidden ${
+        className={`overflow-hidden border-t border-[#D5E6DC] bg-paper transition-[max-height,opacity] duration-200 lg:hidden ${
           open ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
         }`}
       >
@@ -78,12 +78,12 @@ export function Navbar() {
               key={link.href}
               href={link.href}
               onClick={() => setOpen(false)}
-              className="px-3 py-2.5 ink-label text-ink hover:text-rust"
+              className="px-3 py-2.5 ink-label text-ink hover:text-[#C85A3F]"
             >
               {link.label}
             </Link>
           ))}
-          <div className="mt-3 grid grid-cols-2 gap-3 border-t-2 border-ink pt-4">
+          <div className="mt-3 grid grid-cols-2 gap-3 border-t border-[#D5E6DC] pt-4">
             <Link href="/login" onClick={() => setOpen(false)} className="ink-btn">
               Log in
             </Link>

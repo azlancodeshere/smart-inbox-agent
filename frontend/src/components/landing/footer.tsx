@@ -28,7 +28,7 @@ const groups = [
 export async function Footer() {
   const year = await getYear();
   return (
-    <footer className="border-t-2 border-ink bg-paper-2 text-ink">
+    <footer className="border-t border-[#D5E6DC] bg-[#EEF5F0] text-ink">
       <div className="mx-auto w-full max-w-7xl px-5 py-14 sm:px-6 lg:px-8">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr]">
           <div className="max-w-sm">
@@ -41,13 +41,13 @@ export async function Footer() {
 
           {groups.map((group) => (
             <nav key={group.title} aria-label={group.title}>
-              <h3 className="ink-label text-rust">{group.title}</h3>
+              <h3 className="ink-label text-[#C85A3F]">{group.title}</h3>
               <ul className="mt-4 space-y-2.5">
                 {group.links.map((link) => (
                   <li key={link.label}>
                     <Link
                       href={link.href}
-                      className="text-sm font-medium text-ink transition-colors hover:text-rust"
+                      className="text-sm font-medium text-ink transition-colors hover:text-[#C85A3F]"
                     >
                       {link.label}
                     </Link>
@@ -58,7 +58,7 @@ export async function Footer() {
           ))}
         </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t-2 border-ink pt-6 sm:flex-row">
+        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-[#D5E6DC] pt-6 sm:flex-row">
           <p className="ink-label text-ink-soft">
             © {year} EmailBot. All rights reserved.
           </p>

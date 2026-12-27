@@ -54,7 +54,7 @@ export function Features() {
           title={
             <>
               Everything your inbox needs,{" "}
-              <span className="font-serif italic font-normal text-rust">
+              <span className="font-serif italic font-normal text-[#C85A3F]">
                 nothing it doesn&apos;t.
               </span>
             </>
@@ -69,10 +69,10 @@ export function Features() {
               className="ink-card flex flex-col p-6 transition-transform duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5"
             >
               <div className="flex items-start justify-between">
-                <span className="flex h-11 w-11 items-center justify-center border-2 border-ink bg-lime">
+                <span className="flex h-11 w-11 items-center justify-center border border-[#D5E6DC] bg-[#D9F2E6]">
                   <feature.icon className="h-5 w-5 text-ink" />
                 </span>
-                <span className="font-mono text-2xl font-bold text-paper-2">
+                <span className="font-mono text-2xl font-bold text-white-2">
                   {feature.number}
                 </span>
               </div>
@@ -82,7 +82,7 @@ export function Features() {
               <p className="mt-2.5 flex-1 text-sm leading-6 text-ink-soft">
                 {feature.description}
               </p>
-              <div className="mt-6 border-t-2 border-ink pt-3 ink-label text-rust">
+              <div className="mt-6 border-t border-[#D5E6DC] pt-3 ink-label text-[#C85A3F]">
                 {feature.tag}
               </div>
             </article>

@@ -56,22 +56,22 @@ export default function RegisterPage() {
     <main className="relative min-h-screen bg-paper text-ink">
       <div className="ink-grid pointer-events-none absolute inset-0 opacity-60" aria-hidden />
       <div className="relative mx-auto grid min-h-screen max-w-6xl lg:grid-cols-[0.9fr_1.1fr]">
-        <aside className="relative hidden flex-col justify-between border-r-2 border-ink bg-lime p-10 text-ink lg:flex">
+        <aside className="relative hidden flex-col justify-between border-r border-[#D5E6DC] bg-[#D9F2E6] p-10 text-ink lg:flex">
           <div className="ink-grid pointer-events-none absolute inset-0 opacity-50" aria-hidden />
           <div className="relative">
             <p className="ink-label">EMAILBOT / ONBOARDING</p>
             <h1 className="mt-10 text-5xl font-bold leading-[0.98] tracking-tight">
               Less triage.
               <br />
-              More <span className="font-serif italic font-normal text-rust">momentum.</span>
+              More <span className="font-serif italic font-normal text-[#C85A3F]">momentum.</span>
             </h1>
             <p className="mt-6 max-w-sm text-sm leading-6 text-ink-soft">
               Connect your Gmail account once. EmailBot categorizes, scores and
               drafts — you stay in charge of what gets sent.
             </p>
           </div>
-          <div className="relative border-t-2 border-ink pt-6">
-            <span className="ink-pill bg-ink text-lime">★ BUILT FOR FOCUS</span>
+          <div className="relative border-t border-[#D5E6DC] pt-6">
+            <span className="ink-pill bg-teal text-lime">★ BUILT FOR FOCUS</span>
           </div>
         </aside>
 
@@ -81,7 +81,7 @@ export default function RegisterPage() {
           </div>
 
           <div className="ink-card w-full max-w-md p-7 sm:p-8">
-            <p className="ink-label text-rust">02 / CREATE ACCOUNT</p>
+            <p className="ink-label text-[#C85A3F]">02 / CREATE ACCOUNT</p>
             <h2 className="mt-3 text-3xl font-bold tracking-tight">Get started</h2>
             <p className="mt-1.5 text-sm text-ink-soft">
               Set up your workspace in under a minute.
@@ -106,9 +106,9 @@ export default function RegisterPage() {
             </div>
 
             <div className="my-6 flex items-center gap-3">
-              <span className="h-0.5 flex-1 bg-ink" />
+              <span className="h-0.5 flex-1 bg-teal" />
               <span className="ink-label text-ink-soft">OR WITH EMAIL</span>
-              <span className="h-0.5 flex-1 bg-ink" />
+              <span className="h-0.5 flex-1 bg-teal" />
             </div>
 
             <form onSubmit={handleRegister} className="space-y-4">
@@ -172,7 +172,7 @@ export default function RegisterPage() {
               </div>
 
               {error && (
-                <div className="border-2 border-ink bg-rust px-3 py-2.5 text-xs font-semibold text-surface">
+                <div className="border border-[#D5E6DC] bg-[#D9664A] px-3 py-2.5 text-xs font-semibold text-surface">
                   {error}
                 </div>
               )}
@@ -194,7 +194,7 @@ export default function RegisterPage() {
 
             <p className="mt-6 text-center text-sm text-ink-soft">
               Already have an account?{" "}
-              <Link href="/login" className="font-bold text-rust underline underline-offset-4">
+              <Link href="/login" className="font-bold text-[#C85A3F] underline underline-offset-4">
                 Sign in
               </Link>
             </p>
