@@ -5,7 +5,6 @@ const API_ORIGIN = (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000")
   .replace(/\/+$/, "")
   .replace(/\/api$/, "");
 
-/** Absolute base URL for the Express API — always ends in `/api`. */
 export const BASE_URL = `${API_ORIGIN}/api`;
 
 const api = axios.create({
