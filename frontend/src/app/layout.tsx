@@ -5,12 +5,14 @@ import "./globals.css";
 const body = DM_Sans({
   variable: "--font-body",
   subsets: ["latin"],
+  display: "swap",
 });
 
 const mono = DM_Mono({
   variable: "--font-code",
   subsets: ["latin"],
   weight: ["400", "500"],
+  display: "swap",
 });
 
 const editorial = Fraunces({
@@ -18,6 +20,7 @@ const editorial = Fraunces({
   subsets: ["latin"],
   weight: ["400", "500", "600"],
   style: ["normal", "italic"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
