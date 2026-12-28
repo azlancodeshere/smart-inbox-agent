@@ -1,13 +1,5 @@
 import axios from "axios";
 
-/**
- * Origin of the Express API, without a trailing slash and without an `/api`
- * suffix — the suffix is appended below so request paths can stay relative
- * to the API root (e.g. `api.post("/user/register")` → `<origin>/api/user/register`).
- *
- * `NEXT_PUBLIC_API_URL` may be configured with or without `/api`; both work
- * because the suffix is stripped before `BASE_URL` is built.
- */
 const API_ORIGIN = (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000")
   .trim()
   .replace(/\/+$/, "")
