@@ -123,18 +123,19 @@ function priorityFrom(level: string | null | undefined, score: number | null | u
 
 function parseSummary(raw: string | null | undefined): string[] {
   if (!raw?.trim()) return ["No AI summary yet for this email."];
+  const fallback = raw
+    .split(/\n+/)
+    .map((line) => line.replace(/^[-•*]\s*/, "").trim())
+    .filter(Boolean);
   try {
     const parsed: unknown = JSON.parse(raw);
     if (Array.isArray(parsed) && parsed.every((item) => typeof item === "string")) {
       return parsed;
     }
   } catch {
-    // fall through to plain text
+    return fallback;
   }
-  return raw
-    .split(/\n+/)
-    .map((line) => line.replace(/^[-•*]\s*/, "").trim())
-    .filter(Boolean);
+  return fallback;
 }
 
 function variantsFor(draft: string, senderName: string): string[] {
