@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { signOut } from "next-auth/react";
@@ -302,36 +302,39 @@ export function DashboardShell({ user }: { user: DashboardUser }) {
   const selectedDraft = selected ? (drafts[selected.id] ?? selected.draft) : "";
   const variants = selected ? [selectedDraft, ...selected.alternatives] : [];
 
-  const stats: StatItem[] = [
-    {
-      label: "Emails received",
-      value: String(data.length),
-      meta: "From your Gmail inbox",
-      icon: "mail",
-      tone: "blue",
-    },
-    {
-      label: "AI processed",
-      value: String(data.filter((email) => email.category !== "Uncategorized").length),
-      meta: "Classified & summarized",
-      icon: "bot",
-      tone: "violet",
-    },
-    {
-      label: "High priority",
-      value: String(data.filter((email) => email.priority === "high").length),
-      meta: "Needs attention",
-      icon: "zap",
-      tone: "amber",
-    },
-    {
-      label: "Replies drafted",
-      value: String(data.filter((email) => email.draft).length),
-      meta: "Ready to review",
-      icon: "sparkles",
-      tone: "sky",
-    },
-  ];
+  const stats: StatItem[] = useMemo(
+    () => [
+      {
+        label: "Emails received",
+        value: String(data.length),
+        meta: "From your Gmail inbox",
+        icon: "mail",
+        tone: "blue",
+      },
+      {
+        label: "AI processed",
+        value: String(data.filter((email) => email.category !== "Uncategorized").length),
+        meta: "Classified & summarized",
+        icon: "bot",
+        tone: "violet",
+      },
+      {
+        label: "High priority",
+        value: String(data.filter((email) => email.priority === "high").length),
+        meta: "Needs attention",
+        icon: "zap",
+        tone: "amber",
+      },
+      {
+        label: "Replies drafted",
+        value: String(data.filter((email) => email.draft).length),
+        meta: "Ready to review",
+        icon: "sparkles",
+        tone: "sky",
+      },
+    ],
+    [data],
+  );
 
   const navItems: {
     key: ViewKey;
