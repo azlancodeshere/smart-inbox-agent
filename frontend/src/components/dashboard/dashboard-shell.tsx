@@ -568,9 +568,6 @@ export function DashboardShell({ user }: { user: DashboardUser }) {
               </span>
               System online
             </div>
-            <p className="mt-1 font-mono text-[10px] text-white/70">
-              PostgreSQL · Live sync
-            </p>
           </div>
 
           <div className="flex items-center gap-2.5 rounded-2xl border border-white/20 bg-white/10 p-2.5">
