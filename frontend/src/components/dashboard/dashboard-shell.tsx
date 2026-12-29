@@ -146,6 +146,13 @@ const viewTitles: Record<ViewKey, { title: string; subtitle: string }> = {
   settings: { title: "Settings", subtitle: "Tune how your assistant works" },
 };
 
+function omitKey<T>(record: Record<string, T>, key: string): Record<string, T> {
+  if (!(key in record)) return record;
+  const next = { ...record };
+  delete next[key];
+  return next;
+}
+
 export function DashboardShell({ user }: { user: DashboardUser }) {
   const [view, setView] = useState<ViewKey>("inbox");
   const [data, setData] = useState<Email[]>([]);
@@ -479,6 +486,10 @@ export function DashboardShell({ user }: { user: DashboardUser }) {
       await deleteEmail(id);
       setData((current) => current.filter((item) => item.id !== id));
       setSelectedId((current) => (current === id ? null : current));
+      setDrafts((current) => omitKey(current, id));
+      setDraftReplyIds((current) => omitKey(current, id));
+      setDraftTones((current) => omitKey(current, id));
+      setDraftIndex((current) => omitKey(current, id));
       setToast("Email deleted");
     } catch (err) {
       showError(err, "Failed to delete email");
