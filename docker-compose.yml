@@ -15,12 +15,24 @@ services:
       timeout: 3s
       retries: 10
 
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
   api:
     build: ./backend
     env_file: ./backend/.env
     environment:
       # container-internal URL overrides whatever is in backend/.env
       DATABASE_URL: postgresql://postgres:postgres@db:5432/assign_db?schema=public
+      REDIS_URL: redis://redis:6379
       PORT: "4000"
       # browser origin, so it stays localhost
       CLIENT_ORIGIN: http://localhost:3000
@@ -28,6 +40,8 @@ services:
       - "4000:4000"
     depends_on:
       db:
+        condition: service_healthy
+      redis:
         condition: service_healthy
 
   web:
@@ -47,3 +61,4 @@ services:
 
 volumes:
   pgdata:
+  redisdata:
