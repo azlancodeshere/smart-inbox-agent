@@ -3,6 +3,7 @@ import express, { type ErrorRequestHandler } from "express";
 import cors from "cors";
 import cookieParser from "cookie-parser";
 import prisma from "./lib/prisma";
+import { closeRedis, redisStatus } from "./lib/redis";
 import profileRouter from "./routes/profile";
 import authRouter from "./routes/auth";
 import emailRouter from "./routes/email";
@@ -17,8 +18,12 @@ app.use(cors({ origin: CLIENT_ORIGIN, credentials: true }));
 app.use(express.json());
 app.use(cookieParser());
 
-app.get("/api/health", (_req, res) => {
-  res.json({ ok: true, service: "assign-backend" });
+app.get("/api/health", async (_req, res) => {
+  res.json({
+    ok: true,
+    service: "assign-backend",
+    redis: await redisStatus(),
+  });
 });
 
 app.use("/api/user", authRouter);
@@ -54,7 +59,7 @@ app.listen(PORT, async () => {
 
 for (const signal of ["SIGINT", "SIGTERM"] as const) {
   process.on(signal, async () => {
-    await prisma.$disconnect().catch(() => {});
+    await Promise.all([prisma.$disconnect().catch(() => {}), closeRedis()]);
     process.exit(0);
   });
 }
