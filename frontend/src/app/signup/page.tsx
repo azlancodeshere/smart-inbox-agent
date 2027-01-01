@@ -17,11 +17,13 @@ export default function RegisterPage() {
   const [oauthError, setOauthError] = useState("");
 
   useEffect(() => {
-    if (new URLSearchParams(window.location.search).has("error")) {
+    if (!new URLSearchParams(window.location.search).has("error")) return;
+    const timeout = window.setTimeout(() => {
       setOauthError(
         "Google sign-in was blocked because this app is still in testing mode. Add your Gmail address under Google Cloud Console → OAuth consent screen → Test users, then try again — or sign up with email and password below.",
       );
-    }
+    }, 0);
+    return () => window.clearTimeout(timeout);
   }, []);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
