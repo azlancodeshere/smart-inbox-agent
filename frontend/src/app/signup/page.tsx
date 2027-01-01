@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
@@ -14,6 +14,15 @@ export default function RegisterPage() {
   const [formData, setFormData] = useState({ name: "", email: "", password: "" });
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [oauthError, setOauthError] = useState("");
+
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).has("error")) {
+      setOauthError(
+        "Google sign-in was blocked because this app is still in testing mode. Add your Gmail address under Google Cloud Console → OAuth consent screen → Test users, then try again — or sign up with email and password below.",
+      );
+    }
+  }, []);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
@@ -86,6 +95,12 @@ export default function RegisterPage() {
             <p className="mt-1.5 text-sm text-ink-soft">
               Set up your workspace in under a minute.
             </p>
+
+            {oauthError && (
+              <div className="mt-5 rounded-xl border border-[#E6B4A8] bg-[#FDF1ED] p-3 text-xs leading-5 text-[#9C452F]">
+                {oauthError}
+              </div>
+            )}
 
             <div className="mt-6 grid gap-3 sm:grid-cols-2">
               <button type="button" onClick={() => handleOAuth("google")} className="ink-btn w-full px-2 text-xs">

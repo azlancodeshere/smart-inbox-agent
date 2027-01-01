@@ -1,6 +1,6 @@
 "use client";
 
-import { SyntheticEvent, useState } from "react";
+import { SyntheticEvent, useEffect, useState } from "react";
 import { isAxiosError } from "axios";
 import api from "@/lib/api";
 import Link from "next/link";
@@ -14,6 +14,15 @@ export default function LoginPage() {
   const [formData, setFormData] = useState({ email: "", password: "" });
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [oauthError, setOauthError] = useState("");
+
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).has("error")) {
+      setOauthError(
+        "Google sign-in was blocked because this app is still in testing mode. Add your Gmail address under Google Cloud Console → OAuth consent screen → Test users, then try again — or sign in with email and password below.",
+      );
+    }
+  }, []);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
@@ -84,6 +93,12 @@ export default function LoginPage() {
             <p className="mt-1.5 text-sm text-ink-soft">
               Enter your credentials to open the workspace.
             </p>
+
+            {oauthError && (
+              <div className="mt-5 rounded-xl border border-[#E6B4A8] bg-[#FDF1ED] p-3 text-xs leading-5 text-[#9C452F]">
+                {oauthError}
+              </div>
+            )}
 
             <div className="mt-6 grid gap-3 sm:grid-cols-2">
               <button
