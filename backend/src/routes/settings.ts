@@ -2,6 +2,12 @@ import { Router } from "express";
 
 import prisma from "../lib/prisma";
 import { requireAuth } from "../middleware/auth";
+import {
+  cacheGet,
+  cacheSet,
+  invalidateUserCache,
+  userCacheKey,
+} from "../lib/redis";
 
 const router = Router();
 
@@ -13,6 +19,19 @@ const DEFAULT_SETTINGS = {
   phone: "",
 };
 
+function buildSettings(
+  automation: { isEnabled: boolean; autoDraft: boolean; dailyDigest: boolean; notifyHighPriority: boolean } | null,
+  user: { whatsappPhone: string | null } | null,
+) {
+  return {
+    autoForward: automation?.isEnabled ?? DEFAULT_SETTINGS.autoForward,
+    autoDraft: automation?.autoDraft ?? DEFAULT_SETTINGS.autoDraft,
+    digest: automation?.dailyDigest ?? DEFAULT_SETTINGS.digest,
+    highOnly: automation?.notifyHighPriority ?? DEFAULT_SETTINGS.highOnly,
+    phone: user?.whatsappPhone ?? DEFAULT_SETTINGS.phone,
+  };
+}
+
 router.get("/", requireAuth, async (req, res) => {
   try {
     const userId = req.user?.id;
@@ -20,20 +39,20 @@ router.get("/", requireAuth, async (req, res) => {
       return res.status(401).json({ error: "Authentication required" });
     }
 
+    const cacheKey = userCacheKey(userId, "settings");
+    const cached = await cacheGet<unknown>(cacheKey);
+    if (cached) {
+      return res.json(cached);
+    }
+
     const [automation, user] = await Promise.all([
       prisma.automation.findFirst({ where: { userId } }),
       prisma.user.findUnique({ where: { id: userId }, select: { whatsappPhone: true } }),
     ]);
 
-    return res.json({
-      settings: {
-        autoForward: automation?.isEnabled ?? DEFAULT_SETTINGS.autoForward,
-        autoDraft: automation?.autoDraft ?? DEFAULT_SETTINGS.autoDraft,
-        digest: automation?.dailyDigest ?? DEFAULT_SETTINGS.digest,
-        highOnly: automation?.notifyHighPriority ?? DEFAULT_SETTINGS.highOnly,
-        phone: user?.whatsappPhone ?? DEFAULT_SETTINGS.phone,
-      },
-    });
+    const payload = { settings: buildSettings(automation, user) };
+    await cacheSet(cacheKey, payload);
+    return res.json(payload);
   } catch (err) {
     console.error("Get settings error:", err);
     return res.status(500).json({ error: "Server error" });
@@ -78,15 +97,8 @@ router.patch("/", requireAuth, async (req, res) => {
         : prisma.user.findUnique({ where: { id: userId }, select: { whatsappPhone: true } }),
     ]);
 
-    return res.json({
-      settings: {
-        autoForward: automation?.isEnabled ?? DEFAULT_SETTINGS.autoForward,
-        autoDraft: automation?.autoDraft ?? DEFAULT_SETTINGS.autoDraft,
-        digest: automation?.dailyDigest ?? DEFAULT_SETTINGS.digest,
-        highOnly: automation?.notifyHighPriority ?? DEFAULT_SETTINGS.highOnly,
-        phone: user?.whatsappPhone ?? DEFAULT_SETTINGS.phone,
-      },
-    });
+    await invalidateUserCache(userId);
+    return res.json({ settings: buildSettings(automation, user) });
   } catch (err) {
     console.error("Update settings error:", err);
     return res.status(500).json({ error: "Server error" });

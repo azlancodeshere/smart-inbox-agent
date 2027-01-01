@@ -4,6 +4,12 @@ import prisma from "../lib/prisma";
 import { requireAuth } from "../middleware/auth";
 import { GmailSyncError, syncGmailEmailsForUser } from "../lib/gmail";
 import { recordActivity } from "../lib/activity";
+import {
+  cacheGet,
+  cacheSet,
+  invalidateUserCache,
+  userCacheKey,
+} from "../lib/redis";
 
 const router = Router();
 
@@ -25,6 +31,15 @@ router.get("/getAllEmail", requireAuth, async (req, res) => {
       return res.status(401).json({ error: "Authentication required" });
     }
 
+    const cacheable = req.query.limit === undefined;
+    const cacheKey = userCacheKey(userId, "emails");
+    if (cacheable) {
+      const cached = await cacheGet<unknown>(cacheKey);
+      if (cached) {
+        return res.json(cached);
+      }
+    }
+
     const emails = await prisma.email.findMany({
       where: { userId },
       include: {
@@ -36,7 +51,11 @@ router.get("/getAllEmail", requireAuth, async (req, res) => {
       take: parseLimit(req.query.limit),
     });
 
-    return res.json({ emails });
+    const payload = { emails };
+    if (cacheable) {
+      await cacheSet(cacheKey, payload);
+    }
+    return res.json(payload);
   } catch (err) {
     console.error(err);
     return res.status(500).json({ error: "Server error" });
@@ -87,6 +106,7 @@ router.get("/syncGmailEmails", requireAuth, async (req, res) => {
       "Gmail sync completed",
       `${result.synced} email${result.synced === 1 ? "" : "s"} imported`,
     );
+    await invalidateUserCache(userId);
     return res.json({ success: true, ...result });
   } catch (err) {
     if (err instanceof GmailSyncError) {
@@ -134,6 +154,7 @@ router.patch("/mark/:id/read", requireAuth, async (req, res) => {
       },
     });
 
+    await invalidateUserCache(userId);
     return res.status(200).json({
       success: true,
       message: "Email marked as read successfully",
@@ -176,6 +197,7 @@ router.delete("/:id", requireAuth, async (req, res) => {
       });
     }
 
+    await invalidateUserCache(userId);
     return res.status(200).json({
       success: true,
       message: "Email deleted successfully",
@@ -218,6 +240,7 @@ router.patch("/star/:id", requireAuth, async (req, res) => {
       });
     }
 
+    await invalidateUserCache(userId);
     return res.status(200).json({
       success: true,
       message: updatedEmail.isStarred
@@ -371,6 +394,7 @@ router.post("/:id/replies", requireAuth, async (req, res) => {
         `${email.subject ?? "(no subject)"} · ${tone.toLowerCase()}`,
       );
     }
+    await invalidateUserCache(userId);
     return res.status(201).json({ success: true, reply });
   } catch (err) {
     console.error("Create reply error:", err);
@@ -424,6 +448,7 @@ router.patch("/replies/:replyId", requireAuth, async (req, res) => {
         `${existing.email.subject ?? "(no subject)"} · ${(data.tone ?? existing.tone).toLowerCase()}`,
       );
     }
+    await invalidateUserCache(userId);
     return res.json({ success: true, reply });
   } catch (err) {
     console.error("Update reply error:", err);
@@ -483,6 +508,7 @@ router.post("/:id/whatsapp", requireAuth, async (req, res) => {
       "Summary forwarded",
       `${email.subject ?? "Email"} → ${phone}`,
     );
+    await invalidateUserCache(userId);
     return res.status(201).json({ success: true, notification });
   } catch (err) {
     console.error("WhatsApp forward error:", err);
