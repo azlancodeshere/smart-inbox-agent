@@ -1,9 +1,25 @@
 import Redis from "ioredis";
 
-const REDIS_URL = process.env.REDIS_URL ?? "redis://localhost:6379";
 const DEFAULT_TTL_SECONDS = 30;
 
-const client = new Redis(REDIS_URL, {
+function resolveRedisUrl(): string {
+  const raw = process.env.REDIS_URL?.trim();
+  if (raw) {
+    try {
+      const parsed = new URL(raw);
+      if (parsed.protocol === "redis:" || parsed.protocol === "rediss:") {
+        return raw;
+      }
+    } catch {
+      console.warn("[redis] invalid REDIS_URL; falling back to redis://localhost:6379");
+      return "redis://localhost:6379";
+    }
+    console.warn("[redis] invalid REDIS_URL; falling back to redis://localhost:6379");
+  }
+  return "redis://localhost:6379";
+}
+
+const client = new Redis(resolveRedisUrl(), {
   maxRetriesPerRequest: 1,
   enableOfflineQueue: false,
   retryStrategy: (times) => Math.min(times * 500, 5000),
