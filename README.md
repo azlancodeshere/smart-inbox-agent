@@ -127,6 +127,7 @@ docker compose up --build     # from the repo root
 | **web** | `frontend/Dockerfile` (standalone Next.js, context = repo root) | <http://localhost:3000> |
 | **api** | `backend/Dockerfile` (multi-stage, runs `prisma migrate deploy` on boot) | <http://localhost:4000> |
 | **db** | `postgres:16-alpine` | internal only |
+| **redis** | `redis:7-alpine` (AOF persistence) | internal only |
 
 - Your `.env` files are read with `env_file:` and are excluded from both build
   contexts by `backend/.dockerignore` and the root `.dockerignore` — no secrets
@@ -139,6 +140,18 @@ docker compose up --build     # from the repo root
 docker compose logs -f api    # watch migrations + API
 docker compose down -v        # stop and drop the database volume
 ```
+
+### 7. Optional Redis cache
+
+The API caches email lists and user settings in Redis for 30 seconds and
+invalidates those entries whenever they change. Redis is optional: if it isn't
+running, requests fall back to direct PostgreSQL reads.
+
+- Local: start Redis and set `REDIS_URL="redis://localhost:6379"` in
+  `backend/.env`.
+- Docker: `docker compose up --build` starts Redis and wires `REDIS_URL` into
+  the API automatically.
+- `GET /api/health` reports `"redis": "up"` or `"redis": "down"`.
 
 ---
 
